@@ -1,0 +1,12 @@
+# Özel görüşme kayıtları ve ses dosyaları (Public GitHub reposuna gitmemelidir)
+gorusmeler/
+*.mp3
+*.m4a
+*.wav
+
+# Editör ve işletim sistemi geçici dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Samsun Üniversitesi Teknoloji Transfer Ofisi (Samsun-TTO) 2026 Proje Destek ve Yönlendirme Paneli — 70 ulusal ve uluslararası destek programı.">
+  <meta name="theme-color" content="#bb001b">
+  <title>Proje Destek ve Yönlendirme Paneli — Samsun Üniversitesi TTO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23bb001b'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='12' font-weight='700'%3ETTO%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script src="./assets/js/script.js" defer></script>
+</head>
+<body>
+  <noscript>
+    <div class="tto-noscript-uyari">
+      <strong>JavaScript Gerekli:</strong> Samsun-TTO Proje Destek Yönlendiricisi’ni kullanabilmek için tarayıcınızda JavaScript’i etkinleştiriniz.
+    </div>
+  </noscript>
+
+  <main class="tto-yerel-kapsayici">
+    <section id="tto-yonlendirme-paneli" aria-labelledby="tto-baslik">
+      <!-- ==================== BÖLGE 1: KURUMSAL ÜST BAŞLIK ==================== -->
+      <header class="tto-hero-kutu">
+        <div class="tto-ust-satir">
+          <div class="tto-ust-baslik-sar">
+            <p class="tto-ust-etiket tto-ust-etiket-vurgu">Samsun Üniversitesi · Teknoloji Transfer Ofisi</p>
+            <h1 id="tto-baslik">Birlikte Projenizi Seçelim — Proje Destek Yönlendiricisi</h1>
+            <p class="tto-aciklama">
+              Üyelik gerekmeden 4 kısa adımda, 2026 güncel resmi çağrıları kapsayan <strong id="tto-hero-toplam">70</strong> ulusal ve uluslararası destek programı arasından size en uygun çağrıları bulun.
+            </p>
+          </div>
+          <div class="tto-hero-sag">
+            <div class="tto-canli-sayac" aria-live="polite">
+              <span class="tto-canli-nokta" aria-hidden="true"></span>
+              <span>Eşleşen: <strong id="tto-canli-sayi">70</strong> / <span id="tto-canli-toplam">70</span> program</span>
+            </div>
+            <p class="tto-hero-adim-bilgi" id="tto-hero-adim-bilgi">Adım 1 / 4 · Profil Seçimi</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== BÖLGE 2: 4 ADIMLI SİMETRİK KARAR SİHİRBAZI ==================== -->
+      <form id="tto-form" class="tto-sihirbaz-kabuk" novalidate>
+        <div class="tto-sihirbaz-ust">
+          <div class="tto-adim-cubugu" role="tablist" aria-label="Yönlendirme Adımları">
+            <button type="button" class="tto-adim-btn" id="tto-sekme-1" data-adim="1" aria-current="step">
+              <span class="tto-adim-no">1</span>
+              <span class="tto-adim-metin">
+                <span class="tto-adim-baslik">Profil</span>
+                <span class="tto-adim-alt">Kim başvuruyor?</span>
+              </span>
+            </button>
+            <button type="button" class="tto-adim-btn" id="tto-sekme-2" data-adim="2">
+              <span class="tto-adim-no">2</span>
+              <span class="tto-adim-metin">
+                <span class="tto-adim-baslik">Uygunluk</span>
+                <span class="tto-adim-alt">Profile özel bilgiler</span>
+              </span>
+            </button>
+            <button type="button" class="tto-adim-btn" id="tto-sekme-3" data-adim="3">
+              <span class="tto-adim-no">3</span>
+              <span class="tto-adim-metin">
+                <span class="tto-adim-baslik">Hedef ve Alan</span>
+                <span class="tto-adim-alt">Amaç ve ortaklık</span>
+              </span>
+            </button>
+            <button type="button" class="tto-adim-btn" id="tto-sekme-4" data-adim="4">
+              <span class="tto-adim-no">4</span>
+              <span class="tto-adim-metin">
+                <span class="tto-adim-baslik">Bütçe ve Takvim</span>
+                <span class="tto-adim-alt">İsteğe bağlı özet</span>
+              </span>
+            </button>
+          </div>
+          <div class="tto-ilerleme-iz" aria-hidden="true">
+            <div class="tto-ilerleme-dolgu" id="tto-ilerleme-dolgu" data-adim="1"></div>
+          </div>
+        </div>
+
+        <!-- ==================== ADIM 1: 12 TEKİL PROFİL — 3 × (2×2) SİMETRİ ==================== -->
+        <section class="tto-adim-panel" id="tto-adim-1" aria-labelledby="tto-adim1-baslik">
+          <div class="tto-adim-ust">
+            <div>
+              <p class="tto-ust-etiket tto-ust-etiket-vurgu">Adım 1 / 4 · Kim Başvuruyor?</p>
+              <h2 id="tto-adim1-baslik">Başvuru Sahibi Profilinizi Seçiniz</h2>
+              <p class="tto-adim-aciklama">Aşağıdaki 12 tekil profilden kendinize en uygun olanı seçip devam ediniz; bir sonraki adımda yalnızca profilinize özel 2–3 net soru gösterilecektir.</p>
+            </div>
+          </div>
+
+          <input type="hidden" id="tto-profil" name="profil" value="">
+          <div id="tto-profil-kartlari" role="radiogroup" aria-label="Başvuru Sahibi Profili">
+            <!-- Küme 1: Akademi ve Araştırma -->
+            <div class="tto-profil-kume">
+              <div class="tto-kume-baslik">
+                <span class="tto-kume-etiket">Akademi ve Araştırma</span>
+                <span class="tto-kume-cizgi" aria-hidden="true"></span>
+                <span class="tto-kume-adet">4 profil</span>
+              </div>
+              <div class="tto-profil-grid">
+                <button type="button" class="tto-profil-kart" role="radio" aria-checked="false" data-profil="akademisyen">
+                  <span class="tto-profil-ikon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+                  <span class="tto-profil-icerik">
+                    <span class="tto-profil-kart-ad">Akademisyen</span>
+                    <span class="tto-profil-kart-alt">Üniversite öğretim üyesi veya öğretim elemanı</span>
+                  </span>
+                </button>
+                <button type="button" class="tto-profil-kart" role="radio" aria-checked="false" data-profil="tip_uzmani">
+                  <span class="tto-profil-ikon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></span>
+                  <span class="tto-profil-icerik">
+                    <span class="tto-profil-kart-ad">Tıp / Diş Hekimliği Uzmanı</span>
+                    <span class="tto-profil-kart-alt">Uzman hekim veya klinik araştırmacı</span>
+                  </span>
+                </button>
+                <button type="button" class="tto-profil-kart" role="radio" aria-checked="false" data-profil="arastirmaci">
+                  <span class="tto-profil-ikon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M8.5 14h7"/></svg></span>
+                  <span class="tto-profil-icerik">
+                    <span class="tto-profil-kart-ad">Araştırmacı (Enstitü / Ar-Ge)</span>
+                    <span class="tto-profil-kart-alt">Kamu enstitüsü veya özel sektör Ar-Ge merkezi personeli</span>
+                  </span>
+                </button>
+                <button type="button" class="tto-profil-kart" role="radio" aria-checked="false" data-profil="ogrenci">
+                  <span class="tto-profil-ikon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                  <span class="tto-profil-icerik">
+                    <span class="tto-profil-kart-ad">Öğrenci</span>
+                    <span class="tto-profil-kart-alt">Ön lisans, lisans, lisansüstü veya uzmanlık öğrencisi</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Küme 2: Girişim, Takım ve Özel Sektör -->
+            <div class="tto-profil-kume">
+              <div class="tto-kume-baslik">
+                <span class="tto-kume-etiket">Girişim, Takım ve Özel Sektör</span>
+                <span class="tto-kume-cizgi" aria-hidden="true"></span>
+                <span class="tto-kume-adet">4 profil</span>
+              </div>
+              <div class="tto-profil-grid">
+                <button type="button" class="tto-profil-kart" role="radio" aria-checked="false" data-profil="girisimci">
+                  <span class="tto-profil-ikon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
+                  <span class="tto-profil-icerik">
+                    <span class="tto-profil-kart-ad">Girişimci</span>
+                    <span class="tto-profil-kart-alt">Teknoloji iş fikri veya erken aşama startup kurucusu</span>
+                  </span>
+                </button>
+                <button type="button" class="tto-profil-kart" role="radio" aria-checked="false" data-profil="mezun_takim">
+                  <span class="tto-profil-ikon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg></span>
+                  <span class="tto-profil-icerik">
+                    <span class="tto-profil-kart-ad">Mezun / Yarışma Takımı</span>
+                    <span class="tto-profil-kart-alt">Üniversite mezunu veya proje yarışma ekibi</span>
+                  </span>
+                </button>
+                <button type="button" class="tto-profil-kart" role="radio" aria-checked="false" data-profil="sanayici">
+                  <span class="tto-profil-ikon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg></span>
+                  <span class="tto-profil-icerik">
+                    <span class="tto-profil-kart-ad">Sanayici / Özel Sektör</span>
+                    <span class="tto-profil-kart-alt">Mikro, KOBİ veya büyük ölçekli sermaye şirketi</span>
+                  </span>
+                </button>
+                <button type="button" class="tto-profil-kart" role="radio" aria-checked="false" data-profil="teknokent_firma">
+                  <span class="tto-profil-ikon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></span>
+                  <span class="tto-profil-icerik">
+                    <span class="tto-profil-kart-ad">Teknokent / Kuluçka Firması</span>
+                    <span class="tto-profil-kart-alt">Teknoloji Geliştirme Bölgesi veya kuluçka şirketi</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Küme 3: Kamu, Sağlık ve Kurumsal -->
+            <div class="tto-profil-kume">
+              <div class="tto-kume-baslik">
+                <span class="tto-kume-etiket">Kamu, Sağlık ve Kurumsal</span>
+                <span class="tto-kume-cizgi" aria-hidden="true"></span>
+                <span class="tto-kume-adet">4 profil</span>
+              </div>
+              <div class="tto-profil-grid">
+                <button type="button" class="tto-profil-kart" role="radio" aria-checked="false" data-profil="kamu_kurumu">
+                  <span class="tto-profil-ikon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 2 7h20z"/></svg></span>
+                  <span class="tto-profil-icerik">
+                    <span class="tto-profil-kart-ad">Kamu Kurumu</span>
+                    <span class="tto-profil-kart-alt">Bakanlık, il müdürlüğü veya kamu kuruluşu</span>
+                  </span>
+                </button>
+                <button type="button" class="tto-profil-kart" role="radio" aria-checked="false" data-profil="belediye_bilim">
+                  <span class="tto-profil-ikon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v5"/></svg></span>
+                  <span class="tto-profil-icerik">
+                    <span class="tto-profil-kart-ad">Belediye / Bilim Merkezi</span>
+                    <span class="tto-profil-kart-alt">Yerel yönetim veya kamu bilim merkezi</span>
+                  </span>
+                </button>
+                <button type="button" class="tto-profil-kart" role="radio" aria-checked="false" data-profil="hastane">
+                  <span class="tto-profil-ikon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 6v6"/><path d="M9 9h6"/><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><path d="M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/></svg></span>
+                  <span class="tto-profil-icerik">
+                    <span class="tto-profil-kart-ad">Eğitim ve Araştırma Hastanesi</span>
+                    <span class="tto-profil-kart-alt">Sağlık uygulama veya araştırma hastanesi</span>
+                  </span>
+                </button>
+                <button type="button" class="tto-profil-kart" role="radio" aria-checked="false" data-profil="stk_oda">
+                  <span class="tto-profil-ikon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                  <span class="tto-profil-icerik">
+                    <span class="tto-profil-kart-ad">STK / Ticaret ve Sanayi Odası</span>
+                    <span class="tto-profil-kart-alt">Dernek, vakıf, TSO veya ihracatçı birliği</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="tto-uyari-satir" id="tto-adim1-uyari" role="alert" hidden></p>
+        </section>
+
+        <!-- ==================== ADIM 2: PROFİLE ÖZEL UYGUNLUK SORULARI ==================== -->
+        <section class="tto-adim-panel" id="tto-adim-2" aria-labelledby="tto-adim2-baslik" hidden>
+          <div class="tto-adim-ust">
+            <div>
+              <p class="tto-ust-etiket tto-ust-etiket-vurgu">Adım 2 / 4 · Profile Özel Uygunluk</p>
+              <h2 id="tto-adim2-baslik">Uygunluk Bilgilerinizi Seçiniz</h2>
+              <p class="tto-adim-aciklama">Seçtiğiniz profile göre başvuru uygunluğunu doğrudan belirleyen net sorular gösterilmektedir.</p>
+            </div>
+            <span class="tto-secili-profil-rozet" id="tto-adim2-profil-ad">Profil Seçiniz</span>
+          </div>
+
+          <!-- Gizli değer alanları (Adım 2 seçenek kartlarıyla anlık senkronize) -->
+          <input type="hidden" id="tto-akademik-derece" name="akademikDerece" value="">
+          <input type="hidden" id="tto-ardeb-tecrube" name="ardebTecrube" value="hayir">
+          <input type="hidden" id="tto-yabanci-dil" name="yabanciDil" value="fark_etmez">
+          <input type="hidden" id="tto-mecburi-hizmet" name="mecburiHizmet" value="">
+          <input type="hidden" id="tto-tip-ardeb" name="tipArdeb" value="hayir">
+          <input type="hidden" id="tto-arastirmaci-derece" name="arastirmaciDerece" value="">
+          <input type="hidden" id="tto-arastirmaci-kurum" name="arastirmaciKurum" value="kamu_enstitu">
+          <input type="hidden" id="tto-ogrenci-duzey" name="ogrenciDuzey" value="">
+          <input type="hidden" id="tto-sanayi-ortak" name="sanayiOrtak" value="fark_etmez">
+          <input type="hidden" id="tto-danisman-hazir" name="danismanHazir" value="evet">
+          <input type="hidden" id="tto-sirket-durumu" name="sirketDurumu" value="">
+          <input type="hidden" id="tto-girisimci-egitim" name="girisimciEgitim" value="mezun">
+          <input type="hidden" id="tto-takim-sekli" name="takimSekli" value="yarisma_takimi">
+          <input type="hidden" id="tto-takim-sirketlesme" name="takimSirketlesme" value="hayir">
+          <input type="hidden" id="tto-isletme-olcek" name="isletmeOlcek" value="">
+          <input type="hidden" id="tto-ekosistem" name="ekosistem" value="standart">
+          <input type="hidden" id="tto-siparis-ortak" name="siparisOrtak" value="hayir">
+          <input type="hidden" id="tto-kosgeb-kayit" name="kosgebKayit" value="fark_etmez">
+          <input type="hidden" id="tto-kurumsal-derece" name="kurumsalDerece" value="">
+
+          <div id="tto-adim2-gruplari"></div>
+          <p class="tto-uyari-satir" id="tto-adim2-uyari" role="alert" hidden></p>
+        </section>
+
+        <!-- ==================== ADIM 3: KÜMELİ AKILLI HEDEFLER + ALAN VE ORTAKLIK ==================== -->
+        <section class="tto-adim-panel" id="tto-adim-3" aria-labelledby="tto-adim3-baslik" hidden>
+          <div class="tto-adim-ust">
+            <div>
+              <p class="tto-ust-etiket tto-ust-etiket-vurgu">Adım 3 / 4 · Hedef ve Çalışma Alanı</p>
+              <h2 id="tto-adim3-baslik">Bu Destekle Ne Yapmak İstiyorsunuz?</h2>
+              <p class="tto-adim-aciklama">Seçtiğiniz profile uyan hedefler gruplanarak listelenmiştir; emin değilseniz "Fark etmez" seçeneğinde bırakabilirsiniz.</p>
+            </div>
+          </div>
+
+          <input type="hidden" id="tto-amac" name="amac" value="fark_etmez">
+          <div class="tto-amac-ust-satir">
+            <span class="tto-bolum-alt-baslik">Proje Hedefiniz</span>
+            <button type="button" id="tto-tum-hedefler-btn" class="tto-link-btn">Tüm hedefleri göster</button>
+          </div>
+          <div class="tto-amac-kapsayici" id="tto-amac-kartlari" role="radiogroup" aria-label="Proje Hedefi"></div>
+
+          <div class="tto-alt-form-bolum">
+            <div class="tto-form-grid">
+              <div class="tto-alan">
+                <label for="tto-alan">Çalışma / sektör alanınız nedir?</label>
+                <select id="tto-alan" name="alan">
+                  <option value="fark_etmez">Fark etmez / Çok Disiplinli</option>
+                </select>
+              </div>
+              <div class="tto-alan">
+                <label for="tto-isbirligi">Ortaklık yapınız nasıl olacak?</label>
+                <select id="tto-isbirligi" name="isbirligi">
+                  <option value="fark_etmez">Fark etmez</option>
+                  <option value="bireysel">Bireysel / Tek Başvuru Sahibi</option>
+                  <option value="universite_ici">Üniversite İçi Ekip / Akademik Danışmanla</option>
+                  <option value="universite_sanayi">Üniversite – Sanayi Ortaklığı</option>
+                  <option value="firma_ortaklik">Firmalar Arası Ortaklık (Müşteri + Tedarikçi)</option>
+                  <option value="kamu_belediye_paydas">Kamu Kurumu / Belediye / Oda Paydaşlığı</option>
+                  <option value="uluslararasi_ikili">Yurt Dışından 1 Ortakla İkili İş Birliği</option>
+                  <option value="uluslararasi_konsorsiyum">En Az 3 Ülkeden Uluslararası Konsorsiyum (AB)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== ADIM 4: 2×2 BÜTÇE, SÜRE, DESTEK TÜRÜ, TAKVİM & 4×2 ÇİPLER ==================== -->
+        <section class="tto-adim-panel" id="tto-adim-4" aria-labelledby="tto-adim4-baslik" hidden>
+          <div class="tto-adim-ust">
+            <div>
+              <p class="tto-ust-etiket tto-ust-etiket-vurgu">Adım 4 / 4 · İsteğe Bağlı Keskinleştirme</p>
+              <h2 id="tto-adim4-baslik">Bütçe, Süre, Destek Türü ve Takvim</h2>
+              <p class="tto-adim-aciklama">Bu adımdaki tüm alanlar isteğe bağlıdır; dilerseniz doğrudan sonuçlara geçebilirsiniz.</p>
+            </div>
+          </div>
+
+          <div class="tto-form-grid">
+            <div class="tto-alan">
+              <label for="tto-butce">Tahmini bütçe aralığınız</label>
+              <select id="tto-butce" name="butce">
+                <option value="0">Fark etmez</option>
+                <option value="25000">25.000 TL’ye kadar</option>
+                <option value="150000">25.000 TL – 150.000 TL</option>
+                <option value="500000">150.000 TL – 500.000 TL</option>
+                <option value="1500000">500.000 TL – 1.500.000 TL</option>
+                <option value="3500000">1.500.000 TL – 3.500.000 TL</option>
+                <option value="15000000">3.500.000 TL – 15.000.000 TL</option>
+                <option value="50000000">15.000.000 TL ve üzeri</option>
+              </select>
+            </div>
+            <div class="tto-alan">
+              <label for="tto-sure">Hedeflediğiniz proje / etkinlik süresi</label>
+              <select id="tto-sure" name="sure">
+                <option value="0">Fark etmez</option>
+                <option value="1">1 – 7 gün (Etkinlik / Eğitim)</option>
+                <option value="6">6 aya kadar</option>
+                <option value="12">12 aya kadar</option>
+                <option value="18">18 aya kadar</option>
+                <option value="24">24 aya kadar</option>
+                <option value="36">36 aya kadar</option>
+                <option value="48">48 aya kadar</option>
+              </select>
+            </div>
+            <div class="tto-alan">
+              <label for="tto-destek-turu">Destek türü tercihiniz</label>
+              <select id="tto-destek-turu" name="destekTuru">
+                <option value="fark_etmez">Fark etmez</option>
+                <option value="hibe_100">Yalnızca %100 Hibe</option>
+                <option value="kismi_hibe">Kısmi Hibe (%60 – %90)</option>
+                <option value="geri_odemeli">Faizsiz Geri Ödemeli / Hibe Dönüşümlü</option>
+                <option value="kredi">Kredi / Yatırım Desteği</option>
+                <option value="burs_ayni">Burs veya Ayni Destek</option>
+              </select>
+            </div>
+            <div class="tto-alan">
+              <label for="tto-zamanlama">Planlanan başvuru dönemi</label>
+              <select id="tto-zamanlama" name="zamanlama">
+                <option value="fark_etmez">Fark etmez (Tüm dönemler)</option>
+                <option value="surekli">Hemen başvurabileceğim (Sürekli Açık)</option>
+                <option value="q1">1. Çeyrek (Ocak – Mart)</option>
+                <option value="q2">2. Çeyrek (Nisan – Haziran)</option>
+                <option value="q3">3. Çeyrek (Temmuz – Eylül)</option>
+                <option value="q4">4. Çeyrek (Ekim – Aralık)</option>
+              </select>
+            </div>
+            <div class="tto-alan tto-alan-tam">
+              <label for="tto-ozet">Kısa proje özeti (İsteğe bağlı)</label>
+              <textarea
+                id="tto-ozet"
+                name="ozet"
+                rows="3"
+                placeholder="Örn: Karbon ayak izini azaltan yapay zekâ yazılımı, medikal cihaz prototipi, doktora sonrası burs, patent tescili veya köy okulu bilim şenliği..."
+              ></textarea>
+              <div class="tto-konu-etiketleri" id="tto-konu-etiketleri" aria-label="Hızlı konu etiketleri">
+                <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="yapay zekâ" data-etiket="Yapay Zekâ">+ Yapay Zekâ</button>
+                <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="sağlık medikal" data-etiket="Sağlık">+ Sağlık</button>
+                <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="yeşil dönüşüm karbon" data-etiket="Yeşil Dönüşüm">+ Yeşil Dönüşüm</button>
+                <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="patent tescil" data-etiket="Patent">+ Patent</button>
+                <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="yazılım dijital" data-etiket="Yazılım">+ Yazılım</button>
+                <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="bilim eğitim" data-etiket="Bilim / Eğitim">+ Bilim / Eğitim</button>
+                <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="burs doktora kariyer" data-etiket="Burs / Kariyer">+ Burs / Kariyer</button>
+                <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="uluslararası avrupa konsorsiyum" data-etiket="Uluslararası / AB">+ Uluslararası / AB</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sihirbaz Alt Gezinme Tepsisi -->
+        <div class="tto-gezinme-satiri">
+          <div class="tto-buton-grubu">
+            <button type="button" id="tto-geri-btn" class="tto-ikincil-btn" hidden>← Önceki Adım</button>
+            <button type="reset" class="tto-hafif-btn">Sıfırla</button>
+          </div>
+          <div class="tto-buton-grubu">
+            <button type="button" id="tto-hizli-sonuc-btn" class="tto-ikincil-btn" hidden>Sonuçları Şimdi Gör</button>
+            <button type="button" id="tto-ileri-btn" class="tto-ana-btn">Devam Et →</button>
+            <button type="submit" id="tto-bul-btn" class="tto-ana-btn" hidden>Uygun Programları Göster</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- ==================== BÖLGE 3: ODAKLANMIŞ TEK SAHNE SONUÇ EKRANI ==================== -->
+      <section id="tto-sonuclar" aria-live="polite" hidden>
+        <div class="tto-sonuc-baslik-kutu">
+          <div class="tto-sonuc-ust">
+            <div>
+              <p class="tto-ust-etiket tto-ust-etiket-vurgu">Değerlendirme Sonucu</p>
+              <h2 id="tto-sonuc-baslik">Eşleşen Destek Programları</h2>
+              <p id="tto-sonuc-ozet" class="tto-aciklama"></p>
+            </div>
+            <div class="tto-buton-grubu tto-sonuc-butonlar">
+              <button type="button" id="tto-duzenle-btn" class="tto-ikincil-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Kriterleri Düzenle
+              </button>
+              <button type="button" id="tto-yeni-btn" class="tto-ikincil-btn">Yeni Sorgulama</button>
+              <button type="button" id="tto-yazdir-btn" class="tto-ikincil-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Yazdır / PDF
+              </button>
+            </div>
+          </div>
+          <div class="tto-secim-kapsayici">
+            <span class="tto-secim-etiket">Seçilen Kriterler:</span>
+            <div id="tto-secim-ozeti" class="tto-secim-ozeti"></div>
+          </div>
+        </div>
+
+        <div id="tto-bilgi-notlari"></div>
+
+        <!-- Simetrik 2 Satırlı Sonuç Kontrol Çubuğu -->
+        <div class="tto-filtre-kutu">
+          <div class="tto-filtre-grid-3">
+            <div class="tto-filtre-alan">
+              <label for="tto-sonuc-kategori">Kategori</label>
+              <select id="tto-sonuc-kategori">
+                <option value="tumu">Tüm Eşleşen Kategoriler</option>
+              </select>
+            </div>
+            <div class="tto-filtre-alan">
+              <label for="tto-sonuc-sirala">Sıralama</label>
+              <select id="tto-sonuc-sirala">
+                <option value="uygunluk">En Yüksek Uygunluk Puanı</option>
+                <option value="butce_azalan">En Yüksek Bütçe Limiti</option>
+                <option value="sure_artan">En Kısa Proje Süresi</option>
+                <option value="surekli_once">Önce Sürekli Açık Olanlar</option>
+              </select>
+            </div>
+            <div class="tto-filtre-alan">
+              <label for="tto-sonuc-ara">Sonuçlarda Ara</label>
+              <input type="search" id="tto-sonuc-ara" placeholder="Kod veya konu ara (3501, KOSGEB, AB...)" aria-label="Eşleşen sonuçlarda ara">
+            </div>
+          </div>
+          <div class="tto-filtre-alt">
+            <div class="tto-filtre-anahtarlar">
+              <label class="tto-onay-etiketi"><input type="checkbox" id="tto-sadece-surekli"> Sadece "Sürekli Açık"</label>
+              <label class="tto-onay-etiketi"><input type="checkbox" id="tto-sadece-hibe100"> Sadece "%100 Hibe"</label>
+              <button type="button" id="tto-filtre-temizle" class="tto-link-btn" hidden>Süzgeçleri Sıfırla</button>
+            </div>
+            <span class="tto-filtre-sayac" id="tto-filtre-sayac"></span>
+          </div>
+        </div>
+
+        <p class="tto-uyari-satir tto-uyari-hafif" id="tto-karsilastir-uyari" role="status" hidden></p>
+
+        <!-- Yan Yana Program Karşılaştırma Paneli (En fazla 3 program) -->
+        <section id="tto-karsilastirma" hidden>
+          <div class="tto-karsilastir-ust">
+            <h3>Seçilen Programların Yan Yana Karşılaştırması (<span id="tto-karsilastir-sayi">0</span>/3)</h3>
+            <button type="button" id="tto-karsilastir-temizle" class="tto-ikincil-btn">Karşılaştırmayı Temizle</button>
+          </div>
+          <div class="tto-karsilastir-govde-sar">
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Program</th>
+                    <th>Bütçe &amp; Destek Oranı</th>
+                    <th>Destek Türü</th>
+                    <th>Azami Süre</th>
+                    <th>Başvuru Dönemi</th>
+                    <th>Başvuru Portalı</th>
+                    <th>İlgili Samsun-TTO Birimi</th>
+                  </tr>
+                </thead>
+                <tbody id="tto-karsilastir-govde"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <div id="tto-sonuc-listesi"></div>
+      </section>
+
+      <!-- ==================== BÖLGE 4: REFERANS KATALOG & SOFT EDİTORYAL FOOTER ==================== -->
+      <details id="tto-tum-programlar-detay">
+        <summary>
+          <span class="tto-katalog-sol">
+            <span class="tto-katalog-ikon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <span class="tto-katalog-baslik-grubu">
+              <span class="tto-ust-etiket">Referans Katalog · 2026 Rehberi</span>
+              <span class="tto-katalog-baslik">Tüm 2026 Destek Programları Rehberi &amp; Çağrı Takvimi</span>
+            </span>
+          </span>
+          <span class="tto-katalog-sag">
+            <span class="tto-katalog-sayi-rozet"><span id="tto-toplam-sayi">70</span> Program</span>
+            <svg class="tto-katalog-ok" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="tto-detay-govde">
+          <p class="tto-aciklama">
+            Samsun Üniversitesi TTO 2026 Proje Destek Programları Rehberi, TÜBİTAK, TÜSEB, KOSGEB ve AB güncel çağrılarının tamamını
+            kategori, açılış dönemi veya anahtar kelimeye göre anlık filtreleyebilirsiniz.
+          </p>
+          <div class="tto-tablo-ust">
+            <div class="tto-tablo-filtre">
+              <label for="tto-tablo-kategori">Kategori:</label>
+              <select id="tto-tablo-kategori">
+                <option value="tumu" id="tto-tablo-tumu-opt">Tüm Kategoriler (70 Program)</option>
+              </select>
+            </div>
+            <div class="tto-tablo-filtre">
+              <label for="tto-tablo-donem">Dönem:</label>
+              <select id="tto-tablo-donem">
+                <option value="tumu">Tüm Başvuru Dönemleri</option>
+              </select>
+            </div>
+            <div class="tto-tablo-filtre">
+              <input type="search" id="tto-tablo-ara" placeholder="Program ara (3501, 1812, KOSGEB, TÜSEB, 2218...)" aria-label="Programlarda ara">
+            </div>
+          </div>
+          <p id="tto-tablo-bilgi"></p>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kat.</th>
+                  <th>Kurum &amp; Kod</th>
+                  <th>Program Adı</th>
+                  <th>Bütçe / Destek</th>
+                  <th>Süre</th>
+                  <th>Başvuru Dönemi</th>
+                  <th>Bağlantı</th>
+                </tr>
+              </thead>
+              <tbody id="tto-program-tablosu"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <footer class="tto-alt-kutu">
+        <div class="tto-alt-ust">
+          <div class="tto-alt-marka">
+            <div class="tto-alt-marka-ust">
+              <span class="tto-alt-monogram" aria-hidden="true">TTO</span>
+              <div>
+                <p class="tto-alt-kurum-ad">Samsun Üniversitesi</p>
+                <p class="tto-alt-kurum-alt">Teknoloji Transfer Ofisi</p>
+              </div>
+            </div>
+            <p class="tto-alt-ozet">
+              Proje geliştirme, üniversite–sanayi iş birliği, patent ve girişimcilik süreçlerinizde uçtan uca kurumsal destek.
+            </p>
+            <div class="tto-iletisim-liste">
+              <p class="tto-iletisim-satir">
+                <span class="tto-iletisim-ikon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span>Ballıca Kampüsü, Tekel Cad. No:2, 19 Mayıs / Samsun</span>
+              </p>
+              <p class="tto-iletisim-satir">
+                <span class="tto-iletisim-ikon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <a href="mailto:tto@samsun.edu.tr">tto@samsun.edu.tr</a>
+              </p>
+              <p class="tto-iletisim-satir">
+                <span class="tto-iletisim-ikon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <span><a href="tel:+903623130055">+90 (362) 313 0055</a> · Dahili 2601–2603</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="tto-alt-sutun">
+            <p class="tto-ust-etiket">Resmi TTO Kaynakları</p>
+            <nav class="tto-alt-link-liste" aria-label="Resmi TTO Kaynakları">
+              <a href="https://tto.samsun.edu.tr/proje-cagri-rehberi-2026/" target="_blank" rel="noopener noreferrer">2026 Çağrı Rehberi</a>
+              <a href="https://tto.samsun.edu.tr/sorularla-tubitak-destekleri-2026/" target="_blank" rel="noopener noreferrer">Sorularla TÜBİTAK</a>
+              <a href="https://tto.samsun.edu.tr/acik-cagrilar/" target="_blank" rel="noopener noreferrer">Açık Çağrılar</a>
+              <a href="https://tto.samsun.edu.tr/sureli-cagrilar-2/" target="_blank" rel="noopener noreferrer">Süreli Çağrılar</a>
+              <a href="https://tto.samsun.edu.tr/projelerimiz-3/" target="_blank" rel="noopener noreferrer">Projelerimiz</a>
+              <a href="https://tto.samsun.edu.tr/iletisim/" target="_blank" rel="noopener noreferrer">TTO İletişim</a>
+            </nav>
+          </div>
+
+          <div class="tto-alt-sutun">
+            <p class="tto-ust-etiket">Birimler ve Hızlı Erişim</p>
+            <nav class="tto-alt-link-liste" aria-label="Birimler ve Hızlı Erişim">
+              <a href="https://tto.samsun.edu.tr/arge/" target="_blank" rel="noopener noreferrer">Ar-Ge Birimi</a>
+              <a href="https://tto.samsun.edu.tr/universite-sanayi-isbirligi/" target="_blank" rel="noopener noreferrer">ÜSİ Birimi</a>
+              <a href="https://tto.samsun.edu.tr/fsmh/" target="_blank" rel="noopener noreferrer">FSMH / Patent</a>
+              <a href="https://tto.samsun.edu.tr/sirketlesme-ve-girisimcilik/" target="_blank" rel="noopener noreferrer">Girişimcilik</a>
+              <a href="https://vpys.samsun.edu.tr/Form/formList/296/1" target="_blank" rel="noopener noreferrer">Buluş Bildirimi</a>
+              <a href="https://tto.samsun.edu.tr/ekibimiz/" target="_blank" rel="noopener noreferrer">TTO Ekibimiz</a>
+            </nav>
+          </div>
+        </div>
+
+        <div class="tto-alt-imza">
+          <p class="tto-alt-telif">© 2026 Samsun Üniversitesi Teknoloji Transfer Ofisi · 2026 Proje Destek Rehberi</p>
+          <p class="tto-gelistirici-imza">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Tasarım ve Geliştirme:</span>
+            <span class="tto-gelistirici-ad">Hüseyin Orhan KIRTAY</span>
+            <span class="tto-gelistirici-ayirici" aria-hidden="true">·</span>
+            <span class="tto-gelistirici-bolum">Ön-Yüz Yazılım Geliştirme</span>
+          </p>
+        </div>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
