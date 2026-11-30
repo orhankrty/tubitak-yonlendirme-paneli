@@ -86,7 +86,7 @@
             <div>
               <p class="tto-ust-etiket tto-ust-etiket-vurgu">Adım 1 / 4 · Kim Başvuruyor?</p>
               <h2 id="tto-adim1-baslik">Başvuru Sahibi Profilinizi Seçiniz</h2>
-              <p class="tto-adim-aciklama">Aşağıdaki 12 tekil profilden kendinize en uygun olanı seçip devam ediniz; bir sonraki adımda yalnızca profilinize özel 2–3 net soru gösterilecektir.</p>
+              <p class="tto-adim-aciklama">Aşağıdaki 12 tekil profilden kendinize en uygun olanı seçip devam ediniz; bir sonraki adımda yalnızca profilinize özel uygunluk soruları gösterilecektir.</p>
             </div>
           </div>
 
@@ -111,7 +111,7 @@
                   <span class="tto-profil-ikon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></span>
                   <span class="tto-profil-icerik">
                     <span class="tto-profil-kart-ad">Tıp / Diş Hekimliği Uzmanı</span>
-                    <span class="tto-profil-kart-alt">Uzman hekim veya klinik araştırmacı</span>
+                    <span class="tto-profil-kart-alt">Uzman hekim, diş hekimi, eczacı veya klinik araştırmacı</span>
                   </span>
                 </button>
                 <button type="button" class="tto-profil-kart" role="radio" aria-checked="false" data-profil="arastirmaci">
@@ -182,7 +182,7 @@
                   <span class="tto-profil-ikon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 2 7h20z"/></svg></span>
                   <span class="tto-profil-icerik">
                     <span class="tto-profil-kart-ad">Kamu Kurumu</span>
-                    <span class="tto-profil-kart-alt">Bakanlık, il müdürlüğü veya kamu kuruluşu</span>
+                    <span class="tto-profil-kart-alt">Bakanlık, MEB okulu, il müdürlüğü veya kamu kuruluşu</span>
                   </span>
                 </button>
                 <button type="button" class="tto-profil-kart" role="radio" aria-checked="false" data-profil="belediye_bilim">
@@ -228,22 +228,35 @@
           <input type="hidden" id="tto-akademik-derece" name="akademikDerece" value="">
           <input type="hidden" id="tto-ardeb-tecrube" name="ardebTecrube" value="hayir">
           <input type="hidden" id="tto-yabanci-dil" name="yabanciDil" value="fark_etmez">
+          <input type="hidden" id="tto-yurtdisi-durum" name="yurtdisiDurum" value="tr_mevcut">
           <input type="hidden" id="tto-mecburi-hizmet" name="mecburiHizmet" value="">
+          <input type="hidden" id="tto-tip-kidem" name="tipKidem" value="fark_etmez">
+          <input type="hidden" id="tto-klinik-odak" name="klinikOdak" value="fark_etmez">
           <input type="hidden" id="tto-tip-ardeb" name="tipArdeb" value="hayir">
           <input type="hidden" id="tto-arastirmaci-derece" name="arastirmaciDerece" value="">
           <input type="hidden" id="tto-arastirmaci-kurum" name="arastirmaciKurum" value="kamu_enstitu">
+          <input type="hidden" id="tto-arastirmaci-ardeb" name="arastirmaciArdeb" value="fark_etmez">
+          <input type="hidden" id="tto-arastirmaci-yurtdisi" name="arastirmaciYurtdisi" value="tr_mevcut">
           <input type="hidden" id="tto-ogrenci-duzey" name="ogrenciDuzey" value="">
+          <input type="hidden" id="tto-ogrenci-durum" name="ogrenciDurum" value="fark_etmez">
           <input type="hidden" id="tto-sanayi-ortak" name="sanayiOrtak" value="fark_etmez">
           <input type="hidden" id="tto-danisman-hazir" name="danismanHazir" value="evet">
           <input type="hidden" id="tto-sirket-durumu" name="sirketDurumu" value="">
           <input type="hidden" id="tto-girisimci-egitim" name="girisimciEgitim" value="mezun">
+          <input type="hidden" id="tto-girisim-olgunluk" name="girisimOlgunluk" value="fark_etmez">
+          <input type="hidden" id="tto-girisim-kulucka" name="girisimKulucka" value="fark_etmez">
           <input type="hidden" id="tto-takim-sekli" name="takimSekli" value="yarisma_takimi">
           <input type="hidden" id="tto-takim-sirketlesme" name="takimSirketlesme" value="hayir">
+          <input type="hidden" id="tto-takim-kapsam" name="takimKapsam" value="fark_etmez">
           <input type="hidden" id="tto-isletme-olcek" name="isletmeOlcek" value="">
           <input type="hidden" id="tto-ekosistem" name="ekosistem" value="standart">
+          <input type="hidden" id="tto-firma-arge-durum" name="firmaArgeDurum" value="fark_etmez">
           <input type="hidden" id="tto-siparis-ortak" name="siparisOrtak" value="hayir">
           <input type="hidden" id="tto-kosgeb-kayit" name="kosgebKayit" value="fark_etmez">
+          <input type="hidden" id="tto-sanayi-eksen" name="sanayiEksen" value="fark_etmez">
           <input type="hidden" id="tto-kurumsal-derece" name="kurumsalDerece" value="">
+          <input type="hidden" id="tto-kurumsal-rol" name="kurumsalRol" value="fark_etmez">
+          <input type="hidden" id="tto-kurumsal-faaliyet" name="kurumsalFaaliyet" value="fark_etmez">
 
           <div id="tto-adim2-gruplari"></div>
           <p class="tto-uyari-satir" id="tto-adim2-uyari" role="alert" hidden></p>
@@ -278,20 +291,13 @@
                 <label for="tto-isbirligi">Ortaklık yapınız nasıl olacak?</label>
                 <select id="tto-isbirligi" name="isbirligi">
                   <option value="fark_etmez">Fark etmez</option>
-                  <option value="bireysel">Bireysel / Tek Başvuru Sahibi</option>
-                  <option value="universite_ici">Üniversite İçi Ekip / Akademik Danışmanla</option>
-                  <option value="universite_sanayi">Üniversite – Sanayi Ortaklığı</option>
-                  <option value="firma_ortaklik">Firmalar Arası Ortaklık (Müşteri + Tedarikçi)</option>
-                  <option value="kamu_belediye_paydas">Kamu Kurumu / Belediye / Oda Paydaşlığı</option>
-                  <option value="uluslararasi_ikili">Yurt Dışından 1 Ortakla İkili İş Birliği</option>
-                  <option value="uluslararasi_konsorsiyum">En Az 3 Ülkeden Uluslararası Konsorsiyum (AB)</option>
                 </select>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==================== ADIM 4: 2×2 BÜTÇE, SÜRE, DESTEK TÜRÜ, TAKVİM & 4×2 ÇİPLER ==================== -->
+        <!-- ==================== ADIM 4: 2×2 BÜTÇE, SÜRE, DESTEK TÜRÜ, TAKVİM & 4×3 ÇİPLER ==================== -->
         <section class="tto-adim-panel" id="tto-adim-4" aria-labelledby="tto-adim4-baslik" hidden>
           <div class="tto-adim-ust">
             <div>
@@ -311,8 +317,10 @@
                 <option value="500000">150.000 TL – 500.000 TL</option>
                 <option value="1500000">500.000 TL – 1.500.000 TL</option>
                 <option value="3500000">1.500.000 TL – 3.500.000 TL</option>
-                <option value="15000000">3.500.000 TL – 15.000.000 TL</option>
-                <option value="50000000">15.000.000 TL ve üzeri</option>
+                <option value="10000000">3.500.000 TL – 10.000.000 TL</option>
+                <option value="30000000">10.000.000 TL – 30.000.000 TL</option>
+                <option value="75000000">30.000.000 TL – 75.000.000 TL</option>
+                <option value="150000000">75.000.000 TL ve üzeri / Çok Milyon €</option>
               </select>
             </div>
             <div class="tto-alan">
@@ -320,7 +328,9 @@
               <select id="tto-sure" name="sure">
                 <option value="0">Fark etmez</option>
                 <option value="1">1 – 7 gün (Etkinlik / Eğitim)</option>
+                <option value="3">1 – 3 ay (Kısa Saha / Çalıştay / Ziyaret)</option>
                 <option value="6">6 aya kadar</option>
+                <option value="9">9 aya kadar (Dönemlik Araştırma / Staj)</option>
                 <option value="12">12 aya kadar</option>
                 <option value="18">18 aya kadar</option>
                 <option value="24">24 aya kadar</option>
@@ -367,6 +377,10 @@
                 <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="bilim eğitim" data-etiket="Bilim / Eğitim">+ Bilim / Eğitim</button>
                 <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="burs doktora kariyer" data-etiket="Burs / Kariyer">+ Burs / Kariyer</button>
                 <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="uluslararası avrupa konsorsiyum" data-etiket="Uluslararası / AB">+ Uluslararası / AB</button>
+                <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="girişim startup şirket" data-etiket="Girişim / Startup">+ Girişim / Startup</button>
+                <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="savunma havacılık iha" data-etiket="Savunma / Havacılık">+ Savunma / Havacılık</button>
+                <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="tarım gıda iklim" data-etiket="Tarım / Gıda">+ Tarım / Gıda</button>
+                <button type="button" class="tto-konu-cip" aria-pressed="false" data-konu="kobi sanayi üretim" data-etiket="KOBİ / Üretim">+ KOBİ / Üretim</button>
               </div>
             </div>
           </div>
@@ -442,6 +456,7 @@
             <div class="tto-filtre-anahtarlar">
               <label class="tto-onay-etiketi"><input type="checkbox" id="tto-sadece-surekli"> Sadece "Sürekli Açık"</label>
               <label class="tto-onay-etiketi"><input type="checkbox" id="tto-sadece-hibe100"> Sadece "%100 Hibe"</label>
+              <label class="tto-onay-etiketi"><input type="checkbox" id="tto-sadece-uluslararasi"> Sadece "Uluslararası / AB"</label>
               <button type="button" id="tto-filtre-temizle" class="tto-link-btn" hidden>Süzgeçleri Sıfırla</button>
             </div>
             <span class="tto-filtre-sayac" id="tto-filtre-sayac"></span>

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Samsun Üniversitesi Teknoloji Transfer Ofisi (Samsun-TTO)
-   Proje Destek ve Yönlendirme Paneli — 2026 Veri Seti (70 Program) & Karar Motoru (v13)
+   Proje Destek ve Yönlendirme Paneli — 2026 Veri Seti (70 Program) & Karar Motoru (versiyon_1.1)
    Tasarım ve Geliştirme: Hüseyin Orhan KIRTAY · Ön-Yüz Yazılım Geliştirme
    ========================================================================== */
 
@@ -94,8 +94,10 @@
     500000: { min: 150000, max: 500000, etiket: "150.000 – 500.000 TL" },
     1500000: { min: 500000, max: 1500000, etiket: "500.000 – 1.500.000 TL" },
     3500000: { min: 1500000, max: 3500000, etiket: "1.500.000 – 3.500.000 TL" },
-    15000000: { min: 3500000, max: 15000000, etiket: "3.500.000 – 15.000.000 TL" },
-    50000000: { min: 15000000, max: 50000000, etiket: "15.000.000 TL ve üzeri" }
+    10000000: { min: 3500000, max: 10000000, etiket: "3.500.000 – 10.000.000 TL" },
+    30000000: { min: 10000000, max: 30000000, etiket: "10.000.000 – 30.000.000 TL" },
+    75000000: { min: 30000000, max: 75000000, etiket: "30.000.000 – 75.000.000 TL" },
+    150000000: { min: 75000000, max: 150000000, etiket: "75.000.000 TL ve üzeri / Çok Milyon €" }
   };
 
   /* ==========================================================================
@@ -523,7 +525,7 @@
       maxSureAy: 36, sureMetin: "Genellikle 36 Ay", basvuruDonemi: "Sanayi ve Teknoloji Bakanlığı çağrı dönemlerinde",
       basvuruPortali: "https://www.hamle.gov.tr/", ttoBirimi: "usi",
       ozelNot: "Türkiye’de yerleşik tüm sermaye şirketleri stratejik yatırım ve üretim çağrılarına başvurabilir.",
-      anahtarKelimeler: ["1511", "hamle", "yüksek teknoloji", "yatırım", "yerli üretim", "stratejik"],
+      anahtarKelimeler: ["1511", "hamle", "yüksek teknoloji", "yatırım", "yerli üretim", "stratejik", "savunma", "havacılık"],
       resmiLink: "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1511-tubitak-oncelikli-alanlar-arastirma-teknoloji-gelistirme-ve-yenilik-p-d-pteknoloji-odakli-sanayi-hamlesi-programi"
     },
     {
@@ -661,7 +663,7 @@
       maxSureAy: 24, sureMetin: "24 Ay proje (36 Ay kredi vadesi)", basvuruDonemi: "KOSGEB çağrı dönemlerinde çevrim içi",
       portal: "kosgeb", ttoBirimi: "girisim",
       ozelNot: "KOSGEB veri tabanına kayıtlı aktif KOBİ statüsündeki yerleşik işletmeler başvurabilir.",
-      anahtarKelimeler: ["kosgeb", "kapasite", "ölçek büyütme", "kredi", "yatırım", "makine", "kobi"],
+      anahtarKelimeler: ["kosgeb", "kapasite", "ölçek büyütme", "kredi", "yatırım", "makine", "kobi", "savunma", "eydep"],
       resmiLink: "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9200/kapasite-gelistirme-destek-programi"
     },
     {
@@ -1183,36 +1185,44 @@
   };
 
   const ETIKET_DERECE = {
-    doktora_7yil: "Doktora (İlk 7 yıl)",
-    doktora_7ustu: "Doktora (7+ yıl)",
+    doktora_7yil: "Doktora / Sanatta Yeterlik (İlk 7 yıl)",
+    doktora_7ustu: "Doktora / Sanatta Yeterlik (7+ yıl)",
     doktora: "Doktora / Tıpta Uzmanlık",
     yuksek_lisans: "Yüksek Lisans",
-    lisans: "Lisans"
+    lisans: "Lisans",
+    kurum_temsilcisi: "Kurum / Birim Yöneticisi (Akademik Ortakla)"
   };
 
   const ETIKET_ARASTIRMACI_KURUM = {
     kamu_enstitu: "Kamu Araştırma Enstitüsü",
-    ozel_arge: "Özel Sektör Ar-Ge Merkezi"
+    ozel_arge: "Özel Sektör Ar-Ge / Tasarım Merkezi",
+    uni_merkez: "Üniversite Uygulama ve Araştırma Merkezi",
+    vakif_enstitu: "Vakıf / Bağımsız Araştırma Enstitüsü"
   };
 
   const ETIKET_OGRENCI = {
-    onlisans: "Ön lisans",
+    onlisans: "Ön Lisans",
     lisans: "Lisans",
     yukseklisans: "Yüksek Lisans",
     doktora: "Doktora",
-    tipta_uzmanlik: "Tıpta Uzmanlık Öğrencisi",
-    dis_uzmanlik: "Diş Hekimliğinde Uzmanlık Öğrencisi"
+    butunlesik_doktora: "Bütünleşik Doktora",
+    tipta_uzmanlik: "Tıpta Uzmanlık (TUS)",
+    dis_uzmanlik: "Diş Hekimliğinde Uzmanlık (DUS)",
+    eczacilik_uzmanlik: "Eczacılıkta Uzmanlık (EUS)"
   };
 
   const ETIKET_SIRKET = {
-    yok: "Şirket Yok (Fikir / Prototip)",
-    yeni_sirket: "Yeni Şirket (0–3 Yıl)",
-    yerlesik: "Yerleşik KOBİ (3+ Yıl)"
+    yok: "Şirket Yok (Fikir / MVP)",
+    sahis_sirketi: "Şahıs İşletmesi (0–3 Yıl)",
+    yeni_sirket: "Yeni Sermaye Şirketi — Ltd. / A.Ş. (0–3 Yıl)",
+    yerlesik: "Yerleşik Sermaye Şirketi / KOBİ (3+ Yıl)"
   };
 
   const ETIKET_TAKIM = {
-    yarisma_takimi: "Proje / Yarışma Takımı",
-    bireysel_mezun: "Bireysel Üniversite Mezunu"
+    yarisma_takimi: "TEKNOFEST / Ulusal Yarışma Takımı",
+    uluslararasi_takim: "Uluslararası Yarışma Takımı",
+    bireysel_mezun: "Bireysel Üniversite Mezunu",
+    buluscu_ekip: "Buluşçu / Patent Ekibi"
   };
 
   const ETIKET_OLCEK = {
@@ -1220,6 +1230,53 @@
     kucuk_kobi: "Küçük Ölçekli KOBİ",
     orta_kobi: "Orta Ölçekli KOBİ",
     buyuk: "Büyük Ölçekli İşletme"
+  };
+
+  const ETIKET_YURTDISI = {
+    yurtdisi_donus: "Yurt Dışından Türkiye’ye Dönüş",
+    yurtdisi_gidis: "Yurt Dışına Araştırma / Dolaşım"
+  };
+
+  const ETIKET_KLINIK_ODAK = {
+    temel_klinik: "Klinik Araştırma / Tanı / Tedavi",
+    urun_cihaz_ilac: "Tıbbi Cihaz / İlaç / Biyoteknoloji",
+    uluslararasi_hekim: "Yurt Dışı Klinik / Kongre"
+  };
+
+  const ETIKET_OGRENCI_DURUM = {
+    lisans_1sinif: "1. Sınıf Lisans / Hazırlık",
+    tez_asama: "Tez / Yeterlik Aşaması",
+    calisiyor: "Sigortalı Çalışan Öğrenci"
+  };
+
+  const ETIKET_GIRISIM_OLGUNLUK = {
+    fikir_prototip: "Fikir / Prototip (TRL 1–4)",
+    mvp_ticarilesme: "Çalışan Ürün / Ölçeklenme (TRL 5–7)",
+    kadin_genc_yesil: "Kadın / Genç Girişimci veya Temiz Teknoloji"
+  };
+
+  const ETIKET_FIRMA_ARGE = {
+    ilk_arge: "İlk Ar-Ge Başvurusu (0–5 Proje)",
+    arge_merkezi: "Onaylı Ar-Ge / Tasarım Merkezi",
+    ihracat_yuksek_tek: "Yüksek Teknoloji / İhracat / EYDEP"
+  };
+
+  const ETIKET_SANAYI_EKSEN = {
+    yesil_karbon: "Yeşil Dönüşüm / Karbon",
+    dijital_yz: "Dijital Dönüşüm / Yapay Zekâ",
+    ihracat_uluslararasi: "İhracat / Uluslararası Ortaklık"
+  };
+
+  const ETIKET_KURUMSAL_ROL = {
+    yurutucu: "Proje Yürütücü Kurum",
+    musteri_kamu: "Müşteri Kurum (1007 KAMAG)",
+    paydas_ortak: "Paydaş / Konsorsiyum Ortağı"
+  };
+
+  const ETIKET_KURUMSAL_FAALIYET = {
+    kamu_arge_saglik: "Kamu Ar-Ge / Klinik Altyapı",
+    bilim_toplum: "Bilim ve Toplum (4004–4009)",
+    bolgesel_etkinlik: "Bölgesel (TR83) / Proje Pazarı / AB"
   };
 
   const ETIKET_AMAC = {
@@ -1262,11 +1319,16 @@
     fen_bilimleri: "Temel Fen Bilimleri",
     sosyal_bilimler: "Sosyal ve Beşerî Bilimler",
     egitim_bilimleri: "Eğitim Bilimleri",
+    hukuk_kamu_yonetimi: "Hukuk, Siyaset ve Kamu Yönetimi",
+    sanat_iletisim_medya: "Güzel Sanatlar, İletişim ve Dijital Medya",
+    mimarlik_tasarim: "Mimarlık, Şehir Planlama ve Endüstriyel Tasarım",
     tip_saglik: "Tıp ve Sağlık Bilimleri",
     dis_hekimligi: "Diş Hekimliği",
+    eczacilik_biyoteknoloji: "Eczacılık, İlaç ve Biyoteknoloji",
     tarim_gida: "Tarım, Gıda ve Hayvancılık",
     cevre_iklim: "Çevre, İklim ve Enerji",
     havacilik_savunma: "Havacılık, Uzay ve Savunma",
+    denizcilik_lojistik: "Denizcilik, Su Ürünleri, Ulaştırma ve Lojistik",
     turizm_hizmet: "Turizm ve Hizmet",
     finans_ekonomi: "Finans, İşletme ve Ekonomi"
   };
@@ -1274,12 +1336,14 @@
   const ETIKET_ISBIRLIGI = {
     fark_etmez: "Fark etmez",
     bireysel: "Bireysel / Tek Başvuru Sahibi",
-    universite_ici: "Üniversite İçi / Danışmanla",
+    universite_ici: "Üniversite İçi Ekip / Akademik Danışmanla",
+    cok_universiteli: "Birden Fazla Üniversite / Çok Merkezli Akademik Ekip",
+    hastane_klinik_ortak: "Üniversite – Hastane / Klinik Araştırma Ortaklığı",
     universite_sanayi: "Üniversite – Sanayi Ortaklığı",
-    firma_ortaklik: "Firmalar Arası Ortaklık",
-    kamu_belediye_paydas: "Kamu / Belediye / Oda Paydaşlığı",
-    uluslararasi_ikili: "Yurt Dışı 1 Ortakla İkili İş Birliği",
-    uluslararasi_konsorsiyum: "En Az 3 Ülke Konsorsiyum (AB)"
+    firma_ortaklik: "Firmalar Arası Ortaklık (Müşteri + Tedarikçi)",
+    kamu_belediye_paydas: "Kamu Kurumu / Belediye / Oda Paydaşlığı",
+    uluslararasi_ikili: "Yurt Dışından 1 Ortakla İkili İş Birliği",
+    uluslararasi_konsorsiyum: "En Az 3 Ülkeden Uluslararası Konsorsiyum (AB)"
   };
 
   const ETIKET_ZAMANLAMA = {
@@ -1298,43 +1362,85 @@
     4: "Adım 4 / 4 · Bütçe ve Takvim"
   };
 
-  /* Tek kaynaklı Adım 2 soru şeması (DOM üretimi + zorunlu alan doğrulaması) */
+  /* Tek kaynaklı Adım 2 soru şeması (31 soru / 115 gerçek mevzuat temelli seçenek) */
   const ADIM2_GRUPLARI = {
     akademisyen: [
       {
         metin: "Akademik dereceniz nedir?", aria: "Akademik derece", hedef: "tto-akademik-derece", col: 2,
         uyari: "Lütfen akademik derecenizi seçiniz.",
         secenekler: [
-          ["doktora_7yil", "Doktora — İlk 7 Yıl İçinde", "TÜBİTAK 3501 Kariyer ve 2218 Postdoc açılır"],
-          ["doktora_7ustu", "Doktora — 7 Yıl Üzeri", "1001, 1003, 1004, 1007, 3005, 2219 ve AB"],
+          ["doktora_7yil", "Doktora / Sanatta Yeterlik — İlk 7 Yıl", "TÜBİTAK 3501 Kariyer ve 2218 Postdoc açılır"],
+          ["doktora_7ustu", "Doktora / Sanatta Yeterlik — 7 Yıl Üzeri", "1001, 1003, 1004, 1007, 3005, 2219 ve AB"],
           ["yuksek_lisans", "Yüksek Lisans", "1005, 1505, 4004–4009 ve 1602 çağrıları"],
           ["lisans", "Lisans", "1005, 1503, 4007, 4009 ve 1602 çağrıları"]
         ]
       },
       {
         metin: "Daha önce TÜBİTAK ARDEB veya uluslararası (COST/AB) proje yürütücülüğünüz oldu mu?",
-        aria: "ARDEB yürütücülük tecrübesi", hedef: "tto-ardeb-tecrube", col: 2,
-        secenekler: [["hayir", "Hayır / Henüz olmadı"], ["evet", "Evet, yürütücü veya alt yürütücü oldum (2237-B açılır)"]]
+        aria: "ARDEB yürütücülük tecrübesi", hedef: "tto-ardeb-tecrube", col: 3,
+        secenekler: [
+          ["hayir", "Hayır / Henüz olmadı", "İlk yürütücülük için 3501, 1001, 1002 ve 1005"],
+          ["arastirmaci", "Araştırmacı / Bursiyer Oldum", "Proje tecrübesi var; 2237-B için yürütücülük gerekir"],
+          ["evet", "Evet, Yürütücü / Alt Yürütücü Oldum", "2237-B Proje Eğitimi yürütücülüğü açılır"]
+        ]
       },
       {
-        metin: "Yurt dışı bildiri (2224-A) veya yurt dışı burs (2219) için yabancı dil ve yayın şartınız hazır mı?",
-        aria: "Yabancı dil ve yayın şartı", hedef: "tto-yabanci-dil", col: 3,
-        secenekler: [["fark_etmez", "Fark etmez"], ["evet", "Evet, hazır (YDS 60+ / 65+)"], ["hayir", "Hayır"]]
+        metin: "Yurt dışı bildiri (2224-A) veya yurt dışı burs (2219) için yabancı dil ve yayın durumunuz nedir?",
+        aria: "Yabancı dil ve yayın şartı", hedef: "tto-yabanci-dil", col: 2,
+        secenekler: [
+          ["fark_etmez", "Fark etmez / Henüz ölçmedim", "Tüm ulusal ve uluslararası çağrılar listelenir"],
+          ["yds_60", "YDS / YÖKDİL 60 – 64 (veya eşdeğeri)", "2224-A Yurt Dışı Bildiri barajını sağlar; 2219 için 65+ gerekir"],
+          ["evet", "YDS / YÖKDİL 65+ ve Yayın Şartım Hazır", "2219 Yurt Dışı Burs, 2224-A ve AB çağrılarına tam hazır"],
+          ["hayir", "Henüz Yabancı Dil Şartım Yok", "Ulusal çağrılar öne çıkar; yurt dışı burslarda uyarı gösterilir"]
+        ]
+      },
+      {
+        metin: "Yurt dışı araştırma deneyiminiz veya uluslararası hareketlilik hedefiniz nedir?",
+        aria: "Yurt dışı hareketlilik durumu", hedef: "tto-yurtdisi-durum", col: 3,
+        secenekler: [
+          ["tr_mevcut", "Türkiye’de Görev Yapıyorum", "Standart ulusal ve uluslararası proje çağrıları"],
+          ["yurtdisi_donus", "Yurt Dışından Türkiye’ye Döneceğim", "Son 3 yılda yurt dışı deneyimi: 2232 ve 2236-A önceliklenir"],
+          ["yurtdisi_gidis", "Yurt Dışına Araştırmaya Gideceğim", "2219 Yurt Dışı Burs, MSCA ve 2224-A önceliklenir"]
+        ]
       }
     ],
     tip_uzmani: [
       {
-        metin: "Zorunlu devlet hizmeti (mecburi hizmet) durumunuz nedir?", aria: "Mecburi hizmet durumu",
-        hedef: "tto-mecburi-hizmet", col: 2, uyari: "Lütfen zorunlu devlet hizmeti durumunuzu seçiniz.",
+        metin: "Zorunlu devlet hizmeti (mecburi hizmet) ve kadro durumunuz nedir?", aria: "Mecburi hizmet durumu",
+        hedef: "tto-mecburi-hizmet", col: 3, uyari: "Lütfen zorunlu devlet hizmeti / kadro durumunuzu seçiniz.",
         secenekler: [
           ["tamamladi", "Mecburi Hizmetimi Tamamladım", "TÜSEB A4-U (500K TL), A4-A, B, C, D ve TÜBİTAK"],
-          ["mecburi", "Halen Mecburi Hizmetteyim", "TÜSEB A4-UM (400K TL) özel uzman hekim çağrısı açılır"]
+          ["mecburi", "Halen Mecburi Hizmetteyim", "TÜSEB A4-UM (400K TL) özel uzman hekim çağrısı açılır"],
+          ["akademik_hekim", "Üniversite Kadrosunda Uzman / Öğretim Üyesiyim", "TÜSEB A4-U, A4-A, B, C, D, 1001 ve 1003 çağrıları"]
+        ]
+      },
+      {
+        metin: "Tıpta / Diş Hekimliğinde uzmanlık veya doktora mezuniyet süreniz nedir?",
+        aria: "Uzmanlık kıdem süresi", hedef: "tto-tip-kidem", col: 3,
+        secenekler: [
+          ["fark_etmez", "Fark etmez", "Tüm klinik ve akademik çağrılar listelenir"],
+          ["ilk_7yil", "Son 7 Yıl İçinde Uzman / Doktoralı Oldum", "TÜBİTAK 2218 Postdoc şartını tam sağlar"],
+          ["7yil_ustu", "7 Yıldan Uzun Süredir Uzmanım", "1001, 1003, TÜSEB B/C/D öne çıkar (2218 elenir)"]
+        ]
+      },
+      {
+        metin: "Çalışmanızın klinik veya geliştirme odağı nedir?", aria: "Klinik çalışma odağı",
+        hedef: "tto-klinik-odak", col: 2,
+        secenekler: [
+          ["fark_etmez", "Fark etmez / Genel Sağlık Araştırması", "Tüm TÜSEB ve TÜBİTAK sağlık çağrıları"],
+          ["temel_klinik", "Klinik Araştırma / Tanı / Tedavi Protokolü", "TÜSEB A4-U/UM, A4-A, B Grubu ve 1001 önceliklenir"],
+          ["urun_cihaz_ilac", "Tıbbi Cihaz, Biyoteknoloji, İlaç veya Aşı", "TÜSEB C (20–60M TL) ve D (200M TL) önceliklenir"],
+          ["uluslararasi_hekim", "Yurt Dışı Klinik Araştırma / Kongre", "2219, 2224-A, Ufuk Avrupa Sağlık ve MSCA önceliklenir"]
         ]
       },
       {
         metin: "Daha önce ARDEB veya uluslararası proje yürütücülüğünüz oldu mu?",
-        aria: "ARDEB tecrübesi", hedef: "tto-tip-ardeb", col: 2,
-        secenekler: [["hayir", "Hayır"], ["evet", "Evet, yürütücülüğüm oldu (2237-B açılır)"]]
+        aria: "ARDEB tecrübesi", hedef: "tto-tip-ardeb", col: 3,
+        secenekler: [
+          ["hayir", "Hayır / İlk Yürütücülüğüm Olacak"],
+          ["arastirmaci", "Araştırmacı Olarak Projede Yer Aldım"],
+          ["evet", "Evet, Yürütücü Oldum (2237-B Açılır)"]
+        ]
       }
     ],
     arastirmaci: [
@@ -1342,8 +1448,8 @@
         metin: "Eğitim dereceniz nedir?", aria: "Araştırmacı derecesi", hedef: "tto-arastirmaci-derece", col: 2,
         uyari: "Lütfen eğitim derecenizi seçiniz.",
         secenekler: [
-          ["doktora_7yil", "Doktora — İlk 7 Yıl İçinde", "3501 Kariyer, 2218 Postdoc ve tüm Ar-Ge çağrıları"],
-          ["doktora_7ustu", "Doktora — 7 Yıl Üzeri", "1001, 1003, 1004, 1007, 1071, 2219 ve AB"],
+          ["doktora_7yil", "Doktora / Sanatta Yeterlik — İlk 7 Yıl", "3501 Kariyer, 2218 Postdoc ve tüm Ar-Ge çağrıları"],
+          ["doktora_7ustu", "Doktora / Sanatta Yeterlik — 7 Yıl Üzeri", "1001, 1003, 1004, 1007, 1071, 2219 ve AB"],
           ["yuksek_lisans", "Yüksek Lisans", "1005, 1505, 1602, TEYDEB ve uluslararası ortaklık"],
           ["lisans", "Lisans", "1005, 1505, 1602 ve sanayi Ar-Ge projeleri"]
         ]
@@ -1352,62 +1458,143 @@
         metin: "Çalıştığınız araştırma yapısı hangisidir?", aria: "Araştırmacı kurumu",
         hedef: "tto-arastirmaci-kurum", col: 2,
         secenekler: [
-          ["kamu_enstitu", "Kamu Araştırma Enstitüsü / Merkezi", "ARDEB, 1007 KAMAG, TÜSEB ve BİDEB çağrıları"],
-          ["ozel_arge", "Özel Sektör Ar-Ge / Tasarım Merkezi", "TEYDEB, 1505, 1711, 2244, TÜSEB C/D ve AB"]
+          ["kamu_enstitu", "Kamu Araştırma Enstitüsü / Merkezi", "TÜBİTAK MAM/BİLGEM, TAGEM — ARDEB, 1007, TÜSEB"],
+          ["ozel_arge", "Bakanlık Onaylı Özel Ar-Ge / Tasarım Merkezi", "TEYDEB, 1501, 1505, 1711, 2244, TÜSEB C/D ve AB"],
+          ["uni_merkez", "Üniversite Uygulama ve Araştırma Merkezi", "ARDEB, 1004, 1505, TÜSEB ve BİDEB çağrıları"],
+          ["vakif_enstitu", "Vakıf / Bağımsız Araştırma Enstitüsü", "AB Ufuk Avrupa, COST, MSCA, 1071 ve 25xx çağrıları"]
+        ]
+      },
+      {
+        metin: "Daha önce TÜBİTAK ARDEB veya uluslararası proje yürütücülüğünüz oldu mu?",
+        aria: "Araştırmacı ARDEB tecrübesi", hedef: "tto-arastirmaci-ardeb", col: 3,
+        secenekler: [
+          ["fark_etmez", "Fark etmez", "2237-B için yürütücülük kontrol notu gösterilir"],
+          ["evet", "Evet, Yürütücülüğüm Oldu", "2237-B Proje Eğitimi tam uygun olarak açılır"],
+          ["hayir", "Hayır / Henüz Olmadı", "2237-B elenir; Ar-Ge ve kariyer çağrıları öne çıkar"]
+        ]
+      },
+      {
+        metin: "Yurt dışı hareketlilik / tersine beyin göçü durumunuz var mı?",
+        aria: "Araştırmacı yurt dışı durumu", hedef: "tto-arastirmaci-yurtdisi", col: 3,
+        secenekler: [
+          ["tr_mevcut", "Türkiye’deki Kurumumda Yürüteceğim", "Standart ulusal ve uluslararası Ar-Ge çağrıları"],
+          ["yurtdisi_donus", "Yurt Dışından Türkiye’ye Döneceğim", "2232 Lider/Genç ve 2236-A CoCirculation3 önceliklenir"],
+          ["yurtdisi_gidis", "Yurt Dışına Araştırmaya Gideceğim", "2219, MSCA ve 25xx İkili İş Birliği önceliklenir"]
         ]
       }
     ],
     ogrenci: [
       {
-        metin: "Eğitim düzeyiniz nedir?", aria: "Öğrenci eğitim düzeyi", hedef: "tto-ogrenci-duzey", col: 3,
+        metin: "Eğitim düzeyiniz nedir?", aria: "Öğrenci eğitim düzeyi", hedef: "tto-ogrenci-duzey", col: 2,
         uyari: "Lütfen eğitim düzeyinizi seçiniz.",
         secenekler: [
           ["onlisans", "Ön Lisans", "2209-A/B, 1812 BiGG, TEKNOFEST"],
           ["lisans", "Lisans", "2209-A/B, STAR, TÜSEB A1"],
           ["yukseklisans", "Yüksek Lisans", "2210 Bursu, TÜSEB A2, BiGG"],
           ["doktora", "Doktora", "2211, 2214-A, 2244, 1002-A"],
-          ["tipta_uzmanlik", "Tıpta Uzmanlık", "TÜSEB A3 (400K TL), 2224"],
-          ["dis_uzmanlik", "Diş Uzmanlık", "TÜSEB A3 (400K TL), 2224"]
+          ["butunlesik_doktora", "Bütünleşik Doktora", "2211, 2214-A, 2244, 1002-A, TÜSEB A3"],
+          ["tipta_uzmanlik", "Tıpta Uzmanlık (TUS)", "TÜSEB A3 (400K TL), 2224, BiGG"],
+          ["dis_uzmanlik", "Diş Hekimliğinde Uzmanlık (DUS)", "TÜSEB A3 (400K TL), 2224, BiGG"],
+          ["eczacilik_uzmanlik", "Eczacılıkta Uzmanlık (EUS)", "TÜSEB A3 (400K TL), 2224, BiGG"]
         ]
       },
       {
-        metin: "Sanayi / sektör ortağınız veya sanayi danışmanınız var mı?", aria: "Sanayi ortağı",
-        hedef: "tto-sanayi-ortak", col: 3,
-        secenekler: [["fark_etmez", "Henüz belli değil"], ["evet", "Evet, sanayi ortağım var"], ["hayir", "Yalnızca akademik danışmanla"]]
+        metin: "Akademik aşamanız ve çalışma durumunuz nedir?", aria: "Öğrenci akademik ve çalışma durumu",
+        hedef: "tto-ogrenci-durum", col: 2,
+        secenekler: [
+          ["fark_etmez", "Fark etmez / Tam Zamanlı Öğrenciyim", "Tüm düzeyinize uygun burs ve proje çağrıları"],
+          ["lisans_1sinif", "1. Sınıf Lisans / Hazırlık Öğrencisiyim", "2209-A/B ve TEKNOFEST açık; 2247-C STAR en az 2. sınıf ister"],
+          ["tez_asama", "Tez / Yeterlik Sonrası Aşamadayım", "2214-A Yurt Dışı Doktora, 1002-A ve TÜSEB A2/A3 önceliklenir"],
+          ["calisiyor", "Bir İşyerinde Sigortalı Çalışıyorum", "2210/2211 kısmi burs tutarı hatırlatılır; 2244 öne çıkar"]
+        ]
+      },
+      {
+        metin: "Sanayi / sektör ortağınız veya girişim ekibiniz var mı?", aria: "Sanayi ortağı",
+        hedef: "tto-sanayi-ortak", col: 2,
+        secenekler: [
+          ["fark_etmez", "Henüz belli değil", "Tüm uygun öğrenci çağrıları listelenir"],
+          ["evet", "Evet, Sanayi Ortağım / Sanayi Danışmanım Var", "2209-B Sanayi Odaklı ve 2244 önceliklenir"],
+          ["hayir", "Yalnızca Akademik Danışmanla Yürüteceğim", "2209-A, TÜSEB A1/A2/A3 ve 1002-A önceliklenir"],
+          ["teknokent_girisim", "Teknokent / Kuluçka veya Girişim Ekibim Var", "1812 BiGG, GCIP ve TEKNOFEST önceliklenir"]
+        ]
       },
       {
         metin: "Doktora dereceli akademik danışmanınız hazır mı?", aria: "Akademik danışman durumu",
-        hedef: "tto-danisman-hazir", col: 2,
-        secenekler: [["evet", "Evet, danışmanım hazır"], ["hayir", "Henüz belirlemedim"]]
+        hedef: "tto-danisman-hazir", col: 3,
+        secenekler: [
+          ["evet", "Evet, Danışmanım Hazır"],
+          ["araniyor", "Danışman Arıyorum (TTO Yönlendirmesi)"],
+          ["hayir", "Danışmansız / Bağımsız Başvuracağım"]
+        ]
       }
     ],
     girisimci: [
       {
-        metin: "Şirket durumunuz nedir?", aria: "Şirket durumu", hedef: "tto-sirket-durumu", col: 3,
+        metin: "Şirket ve hukuki statünüz nedir?", aria: "Şirket durumu", hedef: "tto-sirket-durumu", col: 2,
         uyari: "Lütfen şirket durumunuzu seçiniz.",
         secenekler: [
-          ["yok", "Şirketim Yok", "Fikir / prototip aşaması (1812 BiGG)"],
-          ["yeni_sirket", "Yeni Şirket (0–3 Yıl)", "KOSGEB Girişimci (2,5M TL) & 1507"],
-          ["yerlesik", "Yerleşik KOBİ (3+ Yıl)", "1501, Kapasite, Yeşil & Dijital"]
+          ["yok", "Şirketim Yok (Fikir / Prototip)", "1812 BiGG (1,35M TL), GCIP ve TEKNOFEST"],
+          ["sahis_sirketi", "Şahıs İşletmem Var (0–3 Yıl)", "KOSGEB Girişimci (2,5M TL) uygun; TEYDEB Ltd./A.Ş. ister"],
+          ["yeni_sirket", "Yeni Sermaye Şirketi — Ltd. / A.Ş. (0–3 Yıl)", "KOSGEB Girişimci (2,5M TL), 1507, 1501 ve EIC"],
+          ["yerlesik", "Yerleşik KOBİ / Sermaye Şirketi (3+ Yıl)", "1501, 1509, Kapasite, Yeşil, Dijital ve EIC"]
         ]
       },
       {
-        metin: "Üniversite eğitim durumunuz nedir?", aria: "Eğitim durumu", hedef: "tto-girisimci-egitim", col: 3,
-        secenekler: [["mezun", "Üniversite Mezunu"], ["ogrenci", "Üniversite Öğrencisi"], ["diger", "Diğer"]]
+        metin: "Üniversite eğitim ve kurucu durumunuz nedir?", aria: "Eğitim durumu", hedef: "tto-girisimci-egitim", col: 2,
+        secenekler: [
+          ["mezun", "Üniversite Mezunu", "Ön lisans, lisans veya lisansüstü — 1812 BiGG tam uygun"],
+          ["ogrenci", "Üniversite Öğrencisi", "Son sınıf / lisansüstü — 1812 BiGG & TEKNOFEST uygun"],
+          ["akademisyen_girisim", "Akademisyen / Doktoralı Kurucu (Spin-off)", "1812 BiGG, 1602 Patent ve EIC derin teknoloji önceliklenir"],
+          ["diger", "Lise / Diğer", "KOSGEB Girişimci, TEKNOFEST & şirket sonrası TEYDEB (BiGG elenir)"]
+        ]
+      },
+      {
+        metin: "Ürününüzün olgunluk aşaması (TRL) veya özel girişimci statünüz nedir?", aria: "Girişim olgunluğu",
+        hedef: "tto-girisim-olgunluk", col: 2,
+        secenekler: [
+          ["fark_etmez", "Fark etmez / Genel Teknoloji Girişimi", "Tüm uygun girişimcilik programları listelenir"],
+          ["fikir_prototip", "Fikir / İlk Prototip Aşaması (TRL 1–4)", "1812 BiGG, GCIP ve 1507 KOBİ Başlangıç önceliklenir"],
+          ["mvp_ticarilesme", "Çalışan Ürün / Müşteri Doğrulaması (TRL 5–7)", "KOSGEB İş Geliştirme, 1501 ve EIC Accelerator önceliklenir"],
+          ["kadin_genc_yesil", "Kadın / Genç Girişimci veya Temiz Teknoloji", "KOSGEB +150K TL ek üst limit & GCIP ödülleri önceliklenir"]
+        ]
+      },
+      {
+        metin: "Teknokent / Kuluçka veya TTO ön kuluçka desteğiniz var mı?", aria: "Kuluçka durumu",
+        hedef: "tto-girisim-kulucka", col: 3,
+        secenekler: [
+          ["fark_etmez", "Henüz belli değil"],
+          ["evet", "Evet, Teknokent / BİGG Kuruluşuyla"],
+          ["hayir", "Hayır, Samsun-TTO Desteği İsterim"]
+        ]
       }
     ],
     mezun_takim: [
       {
         metin: "Başvuru şekliniz nedir?", aria: "Başvuru şekli", hedef: "tto-takim-sekli", col: 2,
         secenekler: [
-          ["yarisma_takimi", "Proje / Yarışma Takımı", "TEKNOFEST ve 4001-A/B yarışma destekleri öne çıkar"],
-          ["bireysel_mezun", "Bireysel Üniversite Mezunu", "1812 BiGG, 1602 Patent ve 2224 bildiri destekleri"]
+          ["yarisma_takimi", "TEKNOFEST / Ulusal Proje Yarışma Takımı", "TEKNOFEST ve 4001-A (100K TL) öne çıkar"],
+          ["uluslararasi_takim", "Uluslararası Yarışma Takımı (İHA / Roket / Robotik)", "TÜBİTAK 4001-B (245K TL) uluslararası destek öne çıkar"],
+          ["bireysel_mezun", "Bireysel Üniversite Mezunu", "1812 BiGG, 1602 Patent ve 2224 bildiri destekleri"],
+          ["buluscu_ekip", "Buluşçu / Patent Başvurusu Yapacak Ekip", "1602 Patent Desteği ve 1812 BiGG önceliklenir"]
         ]
       },
       {
         metin: "Teknoloji şirketi kurma / girişimcilik hedefiniz var mı?", aria: "Şirketleşme hedefi",
-        hedef: "tto-takim-sirketlesme", col: 2,
-        secenekler: [["hayir", "Hayır, yarışma veya etkinlik odaklı"], ["evet", "Evet, teknoloji şirketi kurmak istiyorum (BiGG / GCIP)"]]
+        hedef: "tto-takim-sirketlesme", col: 3,
+        secenekler: [
+          ["hayir", "Hayır, Yarışma / Etkinlik / Patent Odaklı"],
+          ["evet", "Evet, Teknoloji Şirketi Kurmak İstiyorum (BiGG)"],
+          ["yesil_girisim", "Evet, Temiz Teknoloji Girişimi (GCIP + BiGG)"]
+        ]
+      },
+      {
+        metin: "Hedeflediğiniz yarışma veya bilimsel etkinliğin kapsamı nedir?", aria: "Etkinlik kapsamı",
+        hedef: "tto-takim-kapsam", col: 3,
+        secenekler: [
+          ["fark_etmez", "Fark etmez"],
+          ["ulusal", "Ulusal (Yurt İçi — 4001-A / 2224-B)"],
+          ["uluslararasi", "Uluslararası (Yurt Dışı — 4001-B / 2224-A / GCIP)"]
+        ]
       }
     ],
     sanayici: [
@@ -1417,56 +1604,114 @@
         secenekler: [
           ["mikro", "Mikro İşletme", "10’dan az çalışan · Tüm KOBİ hibe ve kredileri"],
           ["kucuk_kobi", "Küçük Ölçekli KOBİ", "50’den az çalışan · 1501, 1507 ve KOSGEB"],
-          ["orta_kobi", "Orta Ölçekli KOBİ", "250’den az çalışan · 1832 (26M TL) ve KOSGEB"],
-          ["buyuk", "Büyük Ölçekli İşletme", "250+ çalışan · 1511, 1832 (55M), 1833, 1707"]
+          ["orta_kobi", "Orta Ölçekli KOBİ", "250’den az çalışan · 1832 (26M TL), 1833 (28M) ve KOSGEB"],
+          ["buyuk", "Büyük Ölçekli İşletme", "250+ çalışan · 1511, 1832 (55M), 1833 (70M), 1707"]
         ]
       },
       {
-        metin: "Müşteri–Tedarikçi sipariş ortaklığınız var mı?", aria: "Sipariş ortaklığı",
-        hedef: "tto-siparis-ortak", col: 2,
-        secenekler: [["hayir", "Hayır"], ["evet", "Evet, sipariş ortaklığımız var (1707 önceliklenir)"]]
+        metin: "Firmanızın Ar-Ge geçmişi ve kurumsal statüsü nedir?", aria: "Firma Ar-Ge statüsü",
+        hedef: "tto-firma-arge-durum", col: 2,
+        secenekler: [
+          ["fark_etmez", "Fark etmez / Genel Sermaye Şirketi", "Tüm uygun TEYDEB, KOSGEB ve AB destekleri"],
+          ["ilk_arge", "İlk Kez TÜBİTAK Ar-Ge Başvurusu (0–5 Proje)", "1507 KOBİ Başlangıç (%75) ve 1501 ilk 5 proje %75 hibe"],
+          ["arge_merkezi", "Bakanlık Onaylı Ar-Ge / Tasarım Merkezi Var", "1511, 1711, 1833, 2244 Sanayi Doktorası ve AB öne çıkar"],
+          ["ihracat_yuksek_tek", "Yüksek Teknoloji / İhracat / Savunma (EYDEP)", "KOSGEB Kapasite (30M TL), Küresel (75M), 1509 & 1709"]
+        ]
+      },
+      {
+        metin: "Planladığınız iş birliği veya sipariş ortaklığı modeli nedir?", aria: "Sipariş ve sanayi ortaklığı",
+        hedef: "tto-siparis-ortak", col: 3,
+        secenekler: [
+          ["hayir", "Tek Başımıza (Firma İçi Ar-Ge)"],
+          ["evet", "Müşteri–Tedarikçi Sipariş Ortaklığı (1707)"],
+          ["uni_ortak", "Üniversite / Akademisyen Ortaklığı (1505 / 2244)"]
+        ]
       },
       {
         metin: "KOSGEB veri tabanına aktif kaydınız bulunuyor mu?", aria: "KOSGEB aktif kayıt",
         hedef: "tto-kosgeb-kayit", col: 3,
         secenekler: [["fark_etmez", "Emin değilim"], ["evet", "Evet, kaydımız aktif"], ["hayir", "Hayır"]]
+      },
+      {
+        metin: "Öncelikli dönüşüm veya yatırım ekseniniz var mı?", aria: "Sanayi dönüşüm ekseni",
+        hedef: "tto-sanayi-eksen", col: 2,
+        secenekler: [
+          ["fark_etmez", "Fark etmez / Genel Ar-Ge & Yatırım", "Tüm uygun sanayi ve dönüşüm çağrıları"],
+          ["yesil_karbon", "Yeşil Dönüşüm / Karbon / Enerji Verimliliği", "1832, 1833 SAYEM ve KOSGEB Yeşil Sanayi önceliklenir"],
+          ["dijital_yz", "Dijital Dönüşüm / ERP / Yapay Zekâ", "1711 Yapay Zekâ, KOSGEB Dijital ve Dijital Avrupa öne çıkar"],
+          ["ihracat_uluslararasi", "Yurt Dışı Ortaklık / İhracat / Küresel Ölçek", "1509, 1709 Eurostars, KOSGEB Küresel ve EIC öne çıkar"]
+        ]
       }
     ],
     kurumsal: [
       {
         metin: "Proje yürütücüsünün en az eğitim derecesi nedir?", aria: "Kurumsal yürütücü derecesi",
-        hedef: "tto-kurumsal-derece", col: 3, uyari: "Lütfen proje yürütücüsünün eğitim derecesini seçiniz.",
+        hedef: "tto-kurumsal-derece", col: 2, uyari: "Lütfen proje yürütücüsünün eğitim derecesini seçiniz.",
         secenekler: [
           ["doktora", "Doktora / Tıpta Uzmanlık", "1003, 1007, TÜSEB, 2223 ve 4004+"],
           ["yuksek_lisans", "Yüksek Lisans", "4004, 4005, 4008, 1005 ve 1007"],
-          ["lisans", "Lisans (4 Yıllık)", "4007, 4009, 1005, 1503 ve OKA"]
+          ["lisans", "Lisans (4 Yıllık)", "4007, 4009, 1005, 1503 ve OKA"],
+          ["kurum_temsilcisi", "Kurum / Birim Yöneticisi (Akademik Ortakla)", "OKA, 1503, 4007, 4009, 1007 Müşteri Kurum ve AB"]
+        ]
+      },
+      {
+        metin: "Projedeki kurumsal rolünüz nasıl olacak?", aria: "Kurumsal proje rolü",
+        hedef: "tto-kurumsal-rol", col: 2,
+        secenekler: [
+          ["fark_etmez", "Fark etmez", "Tüm kurumsal çağrılar listelenir"],
+          ["yurutucu", "Başvuru Sahibi / Proje Yürütücü Kurum", "OKA, 4004–4009, 1503, TÜSEB ve AB yürütücülük"],
+          ["musteri_kamu", "Müşteri Kurum (İhtiyacımızı Üniversite/Sanayi Çözsün)", "TÜBİTAK 1007 KAMAG ve 1505 en üst sırada önceliklenir"],
+          ["paydas_ortak", "Paydaş / Konsorsiyum Ortağı (Üniversite / AB)", "Ufuk Avrupa, Dijital Avrupa, 1004, 1503 ve 1833 öne çıkar"]
+        ]
+      },
+      {
+        metin: "Hedeflediğiniz kurumsal faaliyet ve etki alanı nedir?", aria: "Kurumsal faaliyet alanı",
+        hedef: "tto-kurumsal-faaliyet", col: 2,
+        secenekler: [
+          ["fark_etmez", "Fark etmez", "Tüm alanlar eşit ağırlıkta listelenir"],
+          ["kamu_arge_saglik", "Kamu Ar-Ge / Klinik ve Sağlık Altyapısı", "1007 KAMAG, 1003, 1004 ve TÜSEB çağrıları öne çıkar"],
+          ["bilim_toplum", "Bilim Şenliği / Doğa / Öğretmen / Özel Eğitim / Köy Okulu", "TÜBİTAK 4004, 4005, 4007, 4008 ve 4009 öne çıkar"],
+          ["bolgesel_etkinlik", "Bölgesel Kalkınma (TR83) / Proje Pazarı / Uluslararası Ağ", "OKA, 1503, 2223, COST ve AB çağrıları öne çıkar"]
         ]
       }
     ]
   };
 
-  /* Tek kaynaklı form alanları: [cevapAnahtarı, domId, varsayılan, tip] */
+  /* Tek kaynaklı form alanları (41 aktif alan): [cevapAnahtarı, domId, varsayılan, tip] */
   const FORM_ALANLARI = [
     ["profil", "tto-profil", ""],
     ["akademikDerece", "tto-akademik-derece", ""],
     ["ardebTecrube", "tto-ardeb-tecrube", "hayir"],
     ["yabanciDil", "tto-yabanci-dil", "fark_etmez"],
+    ["yurtdisiDurum", "tto-yurtdisi-durum", "tr_mevcut"],
     ["mecburiHizmet", "tto-mecburi-hizmet", ""],
+    ["tipKidem", "tto-tip-kidem", "fark_etmez"],
+    ["klinikOdak", "tto-klinik-odak", "fark_etmez"],
     ["tipArdeb", "tto-tip-ardeb", "hayir"],
     ["arastirmaciDerece", "tto-arastirmaci-derece", ""],
     ["arastirmaciKurum", "tto-arastirmaci-kurum", "kamu_enstitu"],
+    ["arastirmaciArdeb", "tto-arastirmaci-ardeb", "fark_etmez"],
+    ["arastirmaciYurtdisi", "tto-arastirmaci-yurtdisi", "tr_mevcut"],
     ["ogrenciDuzey", "tto-ogrenci-duzey", ""],
+    ["ogrenciDurum", "tto-ogrenci-durum", "fark_etmez"],
     ["sanayiOrtak", "tto-sanayi-ortak", "fark_etmez"],
     ["danismanHazir", "tto-danisman-hazir", "evet"],
     ["sirketDurumu", "tto-sirket-durumu", ""],
     ["girisimciEgitim", "tto-girisimci-egitim", "mezun"],
+    ["girisimOlgunluk", "tto-girisim-olgunluk", "fark_etmez"],
+    ["girisimKulucka", "tto-girisim-kulucka", "fark_etmez"],
     ["takimSekli", "tto-takim-sekli", "yarisma_takimi"],
     ["takimSirketlesme", "tto-takim-sirketlesme", "hayir"],
+    ["takimKapsam", "tto-takim-kapsam", "fark_etmez"],
     ["isletmeOlcek", "tto-isletme-olcek", ""],
     ["ekosistem", "tto-ekosistem", "standart"],
+    ["firmaArgeDurum", "tto-firma-arge-durum", "fark_etmez"],
     ["siparisOrtak", "tto-siparis-ortak", "hayir"],
     ["kosgebKayit", "tto-kosgeb-kayit", "fark_etmez"],
+    ["sanayiEksen", "tto-sanayi-eksen", "fark_etmez"],
     ["kurumsalDerece", "tto-kurumsal-derece", ""],
+    ["kurumsalRol", "tto-kurumsal-rol", "fark_etmez"],
+    ["kurumsalFaaliyet", "tto-kurumsal-faaliyet", "fark_etmez"],
     ["amac", "tto-amac", "fark_etmez"],
     ["alan", "tto-alan", "fark_etmez"],
     ["isbirligi", "tto-isbirligi", "fark_etmez"],
@@ -1596,13 +1841,36 @@
     return true;
   }
 
-  /* 70 programın varsayılan alanlarını, O(1) dizinini ve arama önbelleğini tek seferde hidrate et */
+  /* 70 programın varsayılan alanlarını, genişletilmiş disiplin/ortaklık/düzey kapsamını, O(1) dizinini ve arama önbelleğini tek seferde hidrate et */
   const CAGRI_MAP = {};
+  const COK_UNI_BILTO = ["tubitak-4004", "tubitak-4005", "tubitak-4007", "tubitak-4008"];
+  const ekleYoksa = function (dizi, deger) { if (dizi.indexOf(deger) === -1) { dizi.push(deger); } };
   TTO_CAGRILAR.forEach(function (c) {
     CAGRI_MAP[c.id] = c;
     c.surekliAcik = Boolean(c.surekliAcik);
     if (c.maxButceTL === undefined) { c.maxButceTL = 0; }
     if (!c.alanlar) { c.alanlar = ["tumu"]; }
+    if (c.alanlar.indexOf("tumu") === -1) {
+      if (c.alanlar.indexOf("tip_saglik") !== -1) { ekleYoksa(c.alanlar, "eczacilik_biyoteknoloji"); }
+      if (c.alanlar.indexOf("sosyal_bilimler") !== -1) {
+        ekleYoksa(c.alanlar, "hukuk_kamu_yonetimi");
+        ekleYoksa(c.alanlar, "sanat_iletisim_medya");
+      }
+      if (c.alanlar.indexOf("muhendislik") !== -1 && !c.sadeceSaglik) {
+        ekleYoksa(c.alanlar, "mimarlik_tasarim");
+        ekleYoksa(c.alanlar, "denizcilik_lojistik");
+      }
+    }
+    if (c.ogrenciDuzeyi) {
+      if (c.ogrenciDuzeyi.indexOf("doktora") !== -1) { ekleYoksa(c.ogrenciDuzeyi, "butunlesik_doktora"); }
+      if (c.ogrenciDuzeyi.indexOf("dis_uzmanlik") !== -1) { ekleYoksa(c.ogrenciDuzeyi, "eczacilik_uzmanlik"); }
+    }
+    if (c.isbirligi.indexOf("universite_ici") !== -1 && (["B", "D", "F", "G"].indexOf(c.kategori) !== -1 || COK_UNI_BILTO.indexOf(c.id) !== -1)) {
+      ekleYoksa(c.isbirligi, "cok_universiteli");
+    }
+    if ((c.sadeceSaglik || c.kimler.indexOf("hastane") !== -1 || c.kimler.indexOf("tip_uzmani") !== -1) && c.isbirligi.some(function (x) { return x !== "bireysel"; })) {
+      ekleYoksa(c.isbirligi, "hastane_klinik_ortak");
+    }
     if (!c.donemler) { c.donemler = c.surekliAcik ? ["surekli", "q1", "q2", "q3", "q4"] : ["q1", "q2", "q3", "q4"]; }
     if (!c.ttoBirimi) { c.ttoBirimi = "arge"; }
     if (!c.destekTuru) { c.destekTuru = "hibe_100"; }
@@ -1660,6 +1928,7 @@
   const sonucAraInput = $("tto-sonuc-ara");
   const sadeceSurekliSecim = $("tto-sadece-surekli");
   const sadeceHibe100Secim = $("tto-sadece-hibe100");
+  const sadeceUluslararasiSecim = $("tto-sadece-uluslararasi");
   const filtreTemizleBtn = $("tto-filtre-temizle");
   const filtreSayacEl = $("tto-filtre-sayac");
   const sonucListesi = $("tto-sonuc-listesi");
@@ -1691,6 +1960,7 @@
 
   /* Tek kaynaklı <select> seçeneklerini sözlüklerden doldur */
   secenekDoldur(alanElMap.alan, ETIKET_ALAN, "fark_etmez");
+  secenekDoldur(alanElMap.isbirligi, ETIKET_ISBIRLIGI, "fark_etmez");
   secenekDoldur(sonucKategoriSecim, KATEGORI_ADLARI);
   secenekDoldur(tabloKategoriSecim, KATEGORI_ADLARI);
   secenekDoldur(tabloDonemSecim, ETIKET_ZAMANLAMA, "fark_etmez");
@@ -1957,18 +2227,26 @@
         if (cevap.isletmeOlcek === "mikro" || cevap.isletmeOlcek === "kucuk_kobi" || cevap.isletmeOlcek === "orta_kobi") { return 28000000; }
         if (cevap.isletmeOlcek === "buyuk") { return 70000000; }
       }
-    } else if (cagri.id === "tubitak-1833" && (cevap.profil === "akademisyen" || cevap.profil === "kamu_kurumu" || (cevap.profil === "arastirmaci" && cevap.arastirmaciKurum === "kamu_enstitu"))) {
+    } else if (cagri.id === "tubitak-1833" && (cevap.profil === "akademisyen" || cevap.profil === "kamu_kurumu" || (cevap.profil === "arastirmaci" && (cevap.arastirmaciKurum === "kamu_enstitu" || cevap.arastirmaciKurum === "uni_merkez")))) {
       return 10000000;
     }
     if (cagri.id === "kosgeb-kapasite") {
-      return cevap.alan === "havacilik_savunma" ? 30000000 : 20000000;
+      return (cevap.alan === "havacilik_savunma" || (sanayiProfilMi(cevap.profil) && cevap.firmaArgeDurum === "ihracat_yuksek_tek")) ? 30000000 : 20000000;
+    }
+    if (cagri.id === "kosgeb-girisimci" && cevap.profil === "girisimci" && cevap.girisimOlgunluk === "kadin_genc_yesil") {
+      return 2650000;
     }
     return cagri.maxButceTL || 0;
   }
 
-  const SOSYAL_ALANLAR = ["sosyal_bilimler", "egitim_bilimleri", "finans_ekonomi", "turizm_hizmet"];
+  const SOSYAL_ALANLAR = ["sosyal_bilimler", "egitim_bilimleri", "finans_ekonomi", "turizm_hizmet", "hukuk_kamu_yonetimi", "sanat_iletisim_medya"];
+  const SAGLIK_ALANLAR = ["tip_saglik", "dis_hekimligi", "eczacilik_biyoteknoloji"];
+  const SAGLIK_OGR_DUZEY = ["tipta_uzmanlik", "dis_uzmanlik", "eczacilik_uzmanlik"];
+  const YURTDISI_DONUS_CAGRI = ["tubitak-2232", "tubitak-2236a"];
+  const YURTDISI_GIDIS_CAGRI = ["tubitak-2219", "ab-msca", "tubitak-2224a", "tubitak-25xx"];
   const BIREYSEL_MEZUN_ONCELIK = ["tubitak-1812", "tubitak-1602", "tubitak-2224a", "tubitak-2224b"];
   const TEKNOKENT_ONCELIK = ["tuseb-c", "tuseb-d", "tubitak-2244"];
+  const TEYDEB_SERMAYE_IDLER = ["tubitak-1501", "tubitak-1507", "tubitak-1509", "tubitak-1709"];
   const PATENT_ODAKLI_AMACLAR = ["yeni_urun", "surec_iyilestirme", "saglik_urun", "yapay_zeka", "patent_tescil", "sirket_kurma"];
 
   /* 1. AŞAMA: KESİN ELEME (sıfır bellek tahsili — canlı sayaç ve Adım 3 tarafından doğrudan kullanılır) */
@@ -1979,9 +2257,9 @@
     if (cagri.sadeceSosyal && cevap.alan !== "fark_etmez" && SOSYAL_ALANLAR.indexOf(cevap.alan) === -1) { return false; }
 
     if (cagri.sadeceSaglik) {
-      const saglikAlan = cevap.alan === "tip_saglik" || cevap.alan === "dis_hekimligi";
+      const saglikAlan = SAGLIK_ALANLAR.indexOf(cevap.alan) !== -1;
       const saglikProfil = cevap.profil === "tip_uzmani" || cevap.profil === "hastane" ||
-        (cevap.profil === "ogrenci" && (cevap.ogrenciDuzey === "tipta_uzmanlik" || cevap.ogrenciDuzey === "dis_uzmanlik"));
+        (cevap.profil === "ogrenci" && SAGLIK_OGR_DUZEY.indexOf(cevap.ogrenciDuzey) !== -1);
       if (!saglikAlan && cevap.amac !== "saglik_urun" && !saglikProfil && !(cevap.alan === "fark_etmez" && cevap.amac === "fark_etmez")) {
         return false;
       }
@@ -1992,22 +2270,29 @@
       if (cagri.ardebTecrubeGerekli && cevap.ardebTecrube !== "evet") { return false; }
     }
     if (cevap.profil === "tip_uzmani") {
-      if (cagri.uzmanlikDurumuGerekli && cevap.mecburiHizmet && cagri.uzmanlikDurumuGerekli !== cevap.mecburiHizmet) { return false; }
+      const etkinMecburi = cevap.mecburiHizmet === "akademik_hekim" ? "tamamladi" : cevap.mecburiHizmet;
+      if (cagri.uzmanlikDurumuGerekli && etkinMecburi && cagri.uzmanlikDurumuGerekli !== etkinMecburi) { return false; }
+      if (cagri.doktoraIlk7YilGerekli && cevap.tipKidem === "7yil_ustu") { return false; }
       if (cagri.ardebTecrubeGerekli && cevap.tipArdeb !== "evet") { return false; }
     }
     if (cevap.profil === "arastirmaci") {
       if (cevap.arastirmaciKurum === "ozel_arge" && cagri.sadeceKamuArastirma) { return false; }
-      if (cevap.arastirmaciKurum === "kamu_enstitu" && cagri.sadeceOzelArge) { return false; }
+      if ((cevap.arastirmaciKurum === "kamu_enstitu" || cevap.arastirmaciKurum === "uni_merkez") && cagri.sadeceOzelArge) { return false; }
+      if (cevap.arastirmaciKurum === "vakif_enstitu" && (cagri.sadeceKamuArastirma || cagri.sadeceOzelArge)) { return false; }
       if (cevap.arastirmaciDerece && !dereceUygunMu(cagri, cevap.arastirmaciDerece)) { return false; }
+      if (cagri.ardebTecrubeGerekli && cevap.arastirmaciArdeb === "hayir") { return false; }
     }
-    if (cevap.profil === "ogrenci" && cevap.ogrenciDuzey && cagri.ogrenciDuzeyi && cagri.ogrenciDuzeyi.length > 0 && cagri.ogrenciDuzeyi.indexOf(cevap.ogrenciDuzey) === -1) {
-      return false;
+    if (cevap.profil === "ogrenci") {
+      if (cevap.ogrenciDuzey && cagri.ogrenciDuzeyi && cagri.ogrenciDuzeyi.length > 0 && cagri.ogrenciDuzeyi.indexOf(cevap.ogrenciDuzey) === -1) {
+        return false;
+      }
+      if (cevap.ogrenciDurum === "lisans_1sinif" && cagri.id === "tubitak-2247c") { return false; }
     }
     if (cevap.profil === "girisimci" && cevap.sirketDurumu) {
-      const sirketVar = cevap.sirketDurumu === "yeni_sirket" || cevap.sirketDurumu === "yerlesik";
+      const sirketVar = cevap.sirketDurumu === "yeni_sirket" || cevap.sirketDurumu === "yerlesik" || cevap.sirketDurumu === "sahis_sirketi";
       if (cagri.sirketGerekli && !sirketVar) { return false; }
       if (cagri.sirketsizOlmali && sirketVar) { return false; }
-      if (cagri.yeniSirketOzel && cevap.sirketDurumu !== "yeni_sirket") { return false; }
+      if (cagri.yeniSirketOzel && cevap.sirketDurumu !== "yeni_sirket" && cevap.sirketDurumu !== "sahis_sirketi") { return false; }
       if (cagri.id === "tubitak-1812" && cevap.girisimciEgitim === "diger") { return false; }
     }
     if (cevap.profil === "mezun_takim" && (cagri.id === "tubitak-1812" || cagri.id === "tubitak-gcip") && cevap.takimSirketlesme === "hayir") {
@@ -2036,61 +2321,200 @@
     if (cevap.profil) { uygunNedenler.push("Başvuru profiliniz (" + (ETIKET_PROFIL[cevap.profil] || cevap.profil) + ") programa uygundur."); }
     if (cagri.doktoraIlk7YilGerekli) {
       if ((cevap.profil === "akademisyen" && cevap.akademikDerece === "doktora_7yil") ||
-          (cevap.profil === "arastirmaci" && cevap.arastirmaciDerece === "doktora_7yil")) {
-        uygunNedenler.push("Doktoradaki ilk 7 yıl şartını sağlıyorsunuz."); oncelik += 25;
+          (cevap.profil === "arastirmaci" && cevap.arastirmaciDerece === "doktora_7yil") ||
+          (cevap.profil === "tip_uzmani" && cevap.tipKidem === "ilk_7yil")) {
+        uygunNedenler.push("Doktora / uzmanlıktaki ilk 7 yıl şartını sağlıyorsunuz."); oncelik += 25;
       } else if (cevap.profil === "tip_uzmani") {
         uyarilar.push("Tıpta uzmanlık veya doktora derecesinin son 7 yıl içinde alınmış olması şartı aranır.");
       }
     }
     if (cagri.sadeceSosyal && SOSYAL_ALANLAR.indexOf(cevap.alan) !== -1) { oncelik += 22; }
-    if (cagri.sadeceSaglik && (cevap.alan === "tip_saglik" || cevap.alan === "dis_hekimligi" || cevap.amac === "saglik_urun" || cevap.profil === "tip_uzmani")) { oncelik += 18; }
+    if (cagri.sadeceSaglik && (SAGLIK_ALANLAR.indexOf(cevap.alan) !== -1 || cevap.amac === "saglik_urun" || cevap.profil === "tip_uzmani")) { oncelik += 18; }
     if (cagri.uzmanlikDurumuGerekli && cevap.profil === "tip_uzmani" && cevap.mecburiHizmet) {
-      uygunNedenler.push("Zorunlu hizmet (mecburi hizmet) statünüz programla birebir örtüşmektedir."); oncelik += 28;
+      uygunNedenler.push("Zorunlu hizmet / kadro statünüz programla birebir örtüşmektedir."); oncelik += 28;
     }
     if (cagri.ardebTecrubeGerekli) {
       if ((cevap.profil === "akademisyen" && cevap.ardebTecrube === "evet") ||
-          (cevap.profil === "tip_uzmani" && cevap.tipArdeb === "evet")) {
+          (cevap.profil === "tip_uzmani" && cevap.tipArdeb === "evet") ||
+          (cevap.profil === "arastirmaci" && cevap.arastirmaciArdeb === "evet")) {
         uygunNedenler.push("Önceki ARDEB/uluslararası proje yürütücülüğü şartını sağlıyorsunuz."); oncelik += 22;
       } else if (cevap.profil === "arastirmaci") {
         uyarilar.push("Başvuru için daha önce en az bir TÜBİTAK ARDEB veya uluslararası proje yürütücülüğü/alt yürütücülüğü şartı aranır.");
       }
     }
-    if (cevap.profil === "arastirmaci" && cevap.arastirmaciKurum === "ozel_arge" && (cagri.sadeceOzelArge || cagri.ozelArgeUygun)) {
-      uygunNedenler.push("Özel sektör Ar-Ge / Tasarım Merkezi araştırmacısı olarak programa uygunsunuz."); oncelik += 18;
+
+    // Akademisyen & Araştırmacı yurt dışı hareketlilik / tersine beyin göçü
+    if (cevap.profil === "akademisyen" || cevap.profil === "arastirmaci") {
+      const yd = cevap.profil === "akademisyen" ? cevap.yurtdisiDurum : cevap.arastirmaciYurtdisi;
+      if (yd === "yurtdisi_donus" && YURTDISI_DONUS_CAGRI.indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Yurt dışından Türkiye’ye dönüş durumunuz tersine beyin göçü çağrısıyla birebir örtüşmektedir."); oncelik += 28;
+      } else if (yd === "yurtdisi_gidis" && YURTDISI_GIDIS_CAGRI.indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Yurt dışı araştırma / dolaşım hedefiniz programla doğrudan uyumludur."); oncelik += 26;
+      } else if (yd === "tr_mevcut" && YURTDISI_DONUS_CAGRI.indexOf(cagri.id) !== -1) {
+        uyarilar.push("Bu program son 3 yıl içinde yurt dışında araştırma deneyimi / tersine beyin göçü şartı arar."); oncelik -= 10;
+      }
     }
-    if (cevap.profil === "girisimci" && cevap.sirketDurumu === "yeni_sirket" && cagri.yeniSirketOzel) {
-      uygunNedenler.push("0–3 yıllık yeni şirket statünüz KOSGEB Girişimci (İş Geliştirme) programına birebir uygundur."); oncelik += 30;
+
+    // Tıp / Diş Uzmanı klinik odak
+    if (cevap.profil === "tip_uzmani" && cevap.klinikOdak !== "fark_etmez") {
+      if (cevap.klinikOdak === "temel_klinik" && ["tuseb-a4u", "tuseb-a4um", "tuseb-a4a", "tuseb-b", "tubitak-1001"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Klinik araştırma / tanı-tedavi odağınız programla doğrudan örtüşmektedir."); oncelik += 18;
+      } else if (cevap.klinikOdak === "urun_cihaz_ilac" && ["tuseb-c", "tuseb-d", "tubitak-1003", "tubitak-1005"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Tıbbi cihaz, ilaç veya aşı ürünleştirme hedefiniz yüksek önceliklidir."); oncelik += 24;
+      } else if (cevap.klinikOdak === "uluslararasi_hekim" && ["tubitak-2219", "tubitak-2224a", "ab-ufuk-avrupa", "ab-msca", "ab-cost"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Yurt dışı klinik araştırma / uluslararası kongre hedefinizle uyumludur."); oncelik += 22;
+      }
     }
-    if (cevap.profil === "girisimci" && cevap.sirketDurumu === "yerlesik" && cagri.kurum === "KOSGEB" && !cagri.yeniSirketOzel) {
-      uygunNedenler.push("Yerleşik KOBİ yapınız bu KOSGEB ölçeklendirme/dönüşüm programına uygundur."); oncelik += 14;
+
+    // Araştırmacı kurum yapısı
+    if (cevap.profil === "arastirmaci") {
+      if (cevap.arastirmaciKurum === "ozel_arge" && (cagri.sadeceOzelArge || cagri.ozelArgeUygun)) {
+        uygunNedenler.push("Özel sektör Ar-Ge / Tasarım Merkezi araştırmacısı olarak programa uygunsunuz."); oncelik += 18;
+      } else if (cevap.arastirmaciKurum === "uni_merkez" && ["tubitak-1004", "tubitak-1505", "tubitak-1001", "tuseb-b", "tuseb-c"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Üniversite uygulama ve araştırma merkezi yapınız programla güçlü uyum sağlar."); oncelik += 14;
+      } else if (cevap.arastirmaciKurum === "vakif_enstitu" && cagri.kategori === "G") {
+        uygunNedenler.push("Bağımsız / vakıf araştırma enstitüleri uluslararası ve AB çağrılarına doğrudan katılabilir."); oncelik += 18;
+      }
     }
-    if (cagri.sirketsizOlmali && cevap.profil === "girisimci") { oncelik += 25; }
+
+    // Öğrenci akademik aşama, ortaklık ve danışman
+    if (cevap.profil === "ogrenci") {
+      if (cevap.ogrenciDurum === "tez_asama" && ["tubitak-2214a", "tubitak-1002a", "tuseb-a2", "tuseb-a3"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Tez / yeterlik sonrası aşamanız bu çağrıyla birebir örtüşmektedir."); oncelik += 20;
+      } else if (cevap.ogrenciDurum === "calisiyor") {
+        if (cagri.id === "tubitak-2210" || cagri.id === "tubitak-2211") {
+          uyarilar.push("Sigortalı çalışan öğrenciler için kısmi burs tutarı (2210: 4.750–6.000 TL/ay | 2211: 7.500 TL/ay) uygulanır.");
+        } else if (cagri.id === "tubitak-2244") {
+          uygunNedenler.push("Sanayide çalışma/istihdam yapınız 2244 Sanayi Doktorası ile uyumludur."); oncelik += 20;
+        }
+      }
+      if (cagri.sanayiOrtakGerekli) {
+        if (cevap.sanayiOrtak === "evet") { uygunNedenler.push("Sanayi/sektör ortağı şartını sağlıyorsunuz."); oncelik += 25; }
+        else if (cevap.sanayiOrtak === "hayir") { uyarilar.push("Bu programda sanayi/sektör ortağı ve sanayi danışmanı zorunludur."); oncelik -= 15; }
+      }
+      if (cevap.sanayiOrtak === "teknokent_girisim" && ["tubitak-1812", "tubitak-gcip", "teknofest"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Teknokent / girişim ekibi yapınız programla doğrudan örtüşmektedir."); oncelik += 20;
+      }
+      if (cagri.danismanGerekli && cevap.danismanHazir === "hayir") {
+        uyarilar.push("Başvuru öncesinde doktoralı bir akademik danışman belirlemeniz gerekmektedir."); oncelik -= 10;
+      } else if (cagri.danismanGerekli && cevap.danismanHazir === "araniyor") {
+        uyarilar.push("Samsun-TTO Ar-Ge Birimi üzerinden doktoralı akademik danışman eşleştirmesi talep edebilirsiniz.");
+      } else if (!cagri.danismanGerekli && cevap.danismanHazir === "hayir") {
+        uygunNedenler.push("Akademik danışman zorunluluğu olmadan bağımsız başvurabilirsiniz."); oncelik += 12;
+      }
+    }
+
+    // Girişimci statü, eğitim, olgunluk (TRL) ve kuluçka
+    if (cevap.profil === "girisimci") {
+      if ((cevap.sirketDurumu === "yeni_sirket" || cevap.sirketDurumu === "sahis_sirketi") && cagri.yeniSirketOzel) {
+        uygunNedenler.push("0–3 yıllık girişimci işletme statünüz KOSGEB Girişimci (İş Geliştirme) programına birebir uygundur."); oncelik += 30;
+      }
+      if (cevap.sirketDurumu === "sahis_sirketi" && TEYDEB_SERMAYE_IDLER.indexOf(cagri.id) !== -1) {
+        uyarilar.push("TÜBİTAK TEYDEB çağrıları sermaye şirketi (Ltd./A.Ş.) şartı arar; şahıs işletmesi için şirket türü dönüşümü gerekir."); oncelik -= 10;
+      }
+      if (cevap.sirketDurumu === "yerlesik" && cagri.kurum === "KOSGEB" && !cagri.yeniSirketOzel) {
+        uygunNedenler.push("Yerleşik KOBİ yapınız bu KOSGEB ölçeklendirme/dönüşüm programına uygundur."); oncelik += 14;
+      }
+      if (cagri.sirketsizOlmali) { oncelik += 25; }
+      if (cevap.girisimciEgitim === "akademisyen_girisim" && ["tubitak-1812", "tubitak-1602", "ab-eic"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Akademik spin-off / doktoralı kurucu profiliniz program için yüksek önceliklidir."); oncelik += 16;
+      }
+      if (cevap.girisimOlgunluk === "fikir_prototip" && ["tubitak-1812", "tubitak-gcip", "tubitak-1507"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Erken aşama fikir / prototip (TRL 1–4) olgunluğunuz programla birebir örtüşmektedir."); oncelik += 18;
+      } else if (cevap.girisimOlgunluk === "mvp_ticarilesme" && ["kosgeb-girisimci", "tubitak-1501", "ab-eic", "kosgeb-kapasite"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Çalışan ürün / ölçeklenme (TRL 5–7) aşamanız programla uyumludur."); oncelik += 18;
+      } else if (cevap.girisimOlgunluk === "kadin_genc_yesil") {
+        if (cagri.id === "kosgeb-girisimci") {
+          uygunNedenler.push("Kadın / Genç girişimci statüsünde KOSGEB üst limitine +150.000 TL ek destek uygulanır."); oncelik += 24;
+        } else if (cagri.id === "tubitak-gcip") {
+          uygunNedenler.push("Kadın girişimci ve temiz teknoloji odağınız GCIP Türkiye ile birebir örtüşmektedir."); oncelik += 26;
+        }
+      }
+      if (cevap.girisimKulucka === "evet" && ["tubitak-1812", "tuseb-c", "tuseb-d", "tubitak-1507"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Teknokent / kuluçka veya BİGG Uygulayıcı Kuruluş desteğiniz başvuru hazırlığınızı güçlendirir."); oncelik += 12;
+      } else if (cevap.girisimKulucka === "hayir" && cagri.id === "tubitak-1812") {
+        uyarilar.push("1812 BiGG başvuruları yetkili bir BİGG Uygulayıcı Kuruluşu (Samsun-TTO / Teknokent) üzerinden yapılır.");
+      }
+    }
+
+    // Mezun / Yarışma Takımı
     if (cevap.profil === "mezun_takim") {
       if (cevap.takimSekli === "yarisma_takimi" && (cagri.id === "teknofest" || cagri.id === "tubitak-4001")) {
         uygunNedenler.push("Yarışma takımı yapınız bu programla birebir örtüşmektedir."); oncelik += 24;
+      } else if (cevap.takimSekli === "uluslararasi_takim" && (cagri.id === "tubitak-4001" || cagri.id === "teknofest")) {
+        uygunNedenler.push("Uluslararası yarışma takımınız 4001-B (245.000 TL) desteğiyle birebir örtüşmektedir."); oncelik += (cagri.id === "tubitak-4001" ? 28 : 18);
       } else if (cevap.takimSekli === "bireysel_mezun" && BIREYSEL_MEZUN_ONCELIK.indexOf(cagri.id) !== -1) {
         uygunNedenler.push("Bireysel üniversite mezunu statünüz için yüksek öncelikli programdır."); oncelik += 20;
+      } else if (cevap.takimSekli === "buluscu_ekip" && (cagri.id === "tubitak-1602" || cagri.id === "tubitak-1812")) {
+        uygunNedenler.push("Buluşçu / patent odaklı mezun ekibiniz için doğrudan öncelikli programdır."); oncelik += (cagri.id === "tubitak-1602" ? 28 : 20);
+      }
+      if (cevap.takimSirketlesme === "yesil_girisim" && (cagri.id === "tubitak-gcip" || cagri.id === "tubitak-1812")) {
+        uygunNedenler.push("Temiz teknoloji şirketleşme hedefiniz GCIP Türkiye ve 1812 BiGG ile birebir örtüşmektedir."); oncelik += (cagri.id === "tubitak-gcip" ? 28 : 18);
+      }
+      if (cevap.takimKapsam === "ulusal" && ["teknofest", "tubitak-4001", "tubitak-2224b"].indexOf(cagri.id) !== -1) {
+        oncelik += 16;
+      } else if (cevap.takimKapsam === "uluslararasi" && ["tubitak-4001", "tubitak-2224a", "tubitak-gcip"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Uluslararası (yurt dışı) yarışma / etkinlik kapsamınız programla uyumludur."); oncelik += 20;
       }
     }
-    if (cagri.sanayiOrtakGerekli && cevap.profil === "ogrenci") {
-      if (cevap.sanayiOrtak === "evet") { uygunNedenler.push("Sanayi/sektör ortağı şartını sağlıyorsunuz."); oncelik += 25; }
-      else if (cevap.sanayiOrtak === "hayir") { uyarilar.push("Bu programda sanayi/sektör ortağı ve sanayi danışmanı zorunludur."); oncelik -= 15; }
-    }
-    if (cagri.danismanGerekli && cevap.profil === "ogrenci" && cevap.danismanHazir === "hayir") {
-      uyarilar.push("Başvuru öncesinde doktoralı bir akademik danışman belirlemeniz gerekmektedir.");
-    }
+
+    // Akademisyen YDS 60-64 vs 65+ ayrımı
     if (cagri.yabanciDilGerekli && cevap.profil === "akademisyen") {
-      if (cevap.yabanciDil === "hayir") { uyarilar.push(cagri.kod + " yurt dışı desteği için yabancı dil (YDS/YÖKDİL) ve yayın şartı aranmaktadır."); }
-      else if (cevap.yabanciDil === "evet") { uygunNedenler.push("Yabancı dil ve yayın yeterliliğiniz yurt dışı çağrı şartıyla uyumludur."); oncelik += 10; }
+      if (cevap.yabanciDil === "hayir") {
+        uyarilar.push(cagri.kod + " yurt dışı desteği için yabancı dil (YDS/YÖKDİL) ve yayın şartı aranmaktadır.");
+      } else if (cevap.yabanciDil === "yds_60") {
+        if (cagri.id === "tubitak-2224a") { uygunNedenler.push("YDS 60+ barajınız 2224-A yurt dışı bildiri desteği için yeterlidir."); oncelik += 12; }
+        else { uyarilar.push(cagri.kod + " yurt dışı bursu için YDS/YÖKDİL 65+ (veya eşdeğeri) yabancı dil puanı aranmaktadır."); }
+      } else if (cevap.yabanciDil === "evet") {
+        uygunNedenler.push("Yabancı dil (YDS 65+) ve yayın yeterliliğiniz yurt dışı çağrı şartıyla uyumludur."); oncelik += 12;
+      }
     }
-    if (cagri.kosgebSarti && sanayiProfilMi(cevap.profil) && cevap.kosgebKayit === "hayir") {
-      uyarilar.push("Başvuru öncesinde KOSGEB veri tabanına aktif işletme kaydı yapılmalıdır.");
-    }
-    if (sanayiProfilMi(cevap.profil) && cevap.siparisOrtak === "evet" && cagri.id === "tubitak-1707") {
-      uygunNedenler.push("Müşteri–Tedarikçi sipariş ortaklığı yapınız 1707 ile birebir örtüşmektedir."); oncelik += 25;
+
+    // Sanayici & Teknokent Firması: Ar-Ge geçmişi, ortaklık, KOSGEB ve dönüşüm ekseni
+    if (sanayiProfilMi(cevap.profil)) {
+      if (cagri.kosgebSarti && cevap.kosgebKayit === "hayir") {
+        uyarilar.push("Başvuru öncesinde KOSGEB veri tabanına aktif işletme kaydı yapılmalıdır.");
+      }
+      if (cevap.siparisOrtak === "evet" && cagri.id === "tubitak-1707") {
+        uygunNedenler.push("Müşteri–Tedarikçi sipariş ortaklığı yapınız 1707 ile birebir örtüşmektedir."); oncelik += 25;
+      } else if (cevap.siparisOrtak === "uni_ortak" && ["tubitak-1505", "tubitak-2244", "tubitak-1711", "tubitak-1833"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Üniversite / akademisyen iş birliği planınız programla doğrudan örtüşmektedir."); oncelik += 22;
+      }
+      if (cevap.firmaArgeDurum === "ilk_arge" && (cagri.id === "tubitak-1507" || cagri.id === "tubitak-1501")) {
+        uygunNedenler.push("İlk Ar-Ge başvurularında %75 hibe oranı ve KOBİ başlangıç avantajından yararlanabilirsiniz."); oncelik += (cagri.id === "tubitak-1507" ? 24 : 20);
+      } else if (cevap.firmaArgeDurum === "arge_merkezi" && ["tubitak-1511", "tubitak-1711", "tubitak-1833", "tubitak-2244", "ab-ufuk-avrupa"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Bakanlık onaylı Ar-Ge / Tasarım Merkezi statünüz bu çağrıda yüksek avantaj sağlar."); oncelik += 20;
+      } else if (cevap.firmaArgeDurum === "ihracat_yuksek_tek" && ["kosgeb-kuresel", "kosgeb-kapasite", "tubitak-1509", "tubitak-1709", "ab-eic"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Yüksek teknoloji / ihracat / EYDEP firma statünüz programla birebir örtüşmektedir."); oncelik += 24;
+      }
+      if (cevap.sanayiEksen === "yesil_karbon" && ["tubitak-1832", "tubitak-1833", "kosgeb-yesil-sanayi", "tubitak-gcip"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Yeşil dönüşüm / karbon azaltımı ekseniniz çağrıyla birebir uyumludur."); oncelik += 24;
+      } else if (cevap.sanayiEksen === "dijital_yz" && ["tubitak-1711", "kosgeb-dijital", "ab-dijital-avrupa"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Dijital dönüşüm / ERP / yapay zekâ ekseniniz çağrıyla birebir uyumludur."); oncelik += 24;
+      } else if (cevap.sanayiEksen === "ihracat_uluslararasi" && ["tubitak-1509", "tubitak-1709", "kosgeb-kuresel", "ab-eic", "ab-ufuk-avrupa"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Yurt dışı ortaklık / küresel ihracat ölçeklenme ekseninizle uyumludur."); oncelik += 24;
+      }
     }
     if ((cevap.profil === "teknokent_firma" || (cevap.profil === "sanayici" && cevap.ekosistem === "teknokent")) && TEKNOKENT_ONCELIK.indexOf(cagri.id) !== -1) {
       uygunNedenler.push("Teknokent / Kuluçka firması olarak yürütücü/ortak başvurusuna uygunsunuz."); oncelik += 20;
+    }
+
+    // Kurumsal (Kamu, Belediye, Hastane, STK/TSO): rol ve faaliyet odağı
+    if (kurumsalProfilMi(cevap.profil)) {
+      if (cevap.kurumsalRol === "musteri_kamu" && (cagri.id === "tubitak-1007" || cagri.id === "tubitak-1505")) {
+        uygunNedenler.push("Müşteri Kurum rolünüz TÜBİTAK 1007 KAMAG / 1505 modeliyle birebir örtüşmektedir."); oncelik += (cagri.id === "tubitak-1007" ? 28 : 16);
+      } else if (cevap.kurumsalRol === "paydas_ortak" && ["ab-ufuk-avrupa", "ab-dijital-avrupa", "tubitak-1004", "tubitak-1503", "tubitak-1833", "ab-cost"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Paydaş / konsorsiyum ortağı rolünüz bu çok ortaklı çağrıyla uyumludur."); oncelik += 20;
+      } else if (cevap.kurumsalRol === "yurutucu" && ["oka-destek", "tubitak-4004", "tubitak-4007", "tubitak-1503", "tuseb-b", "tuseb-c"].indexOf(cagri.id) !== -1) {
+        oncelik += 12;
+      }
+      if (cevap.kurumsalFaaliyet === "kamu_arge_saglik" && ["tubitak-1007", "tubitak-1003", "tubitak-1004", "tuseb-a4a", "tuseb-b", "tuseb-c", "tuseb-d"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Kamu Ar-Ge / klinik ve sağlık altyapısı faaliyet odağınızla uyumludur."); oncelik += 22;
+      } else if (cevap.kurumsalFaaliyet === "bilim_toplum" && cagri.kategori === "E") {
+        uygunNedenler.push("Bilim ve Toplum (4004–4009) faaliyet odağınız çağrıyla birebir örtüşmektedir."); oncelik += 24;
+      } else if (cevap.kurumsalFaaliyet === "bolgesel_etkinlik" && ["oka-destek", "tubitak-1503", "tubitak-2223b", "tubitak-2223c", "ab-cost", "ab-ufuk-avrupa"].indexOf(cagri.id) !== -1) {
+        uygunNedenler.push("Bölgesel kalkınma (TR83) / proje pazarı / uluslararası ağ odağınızla uyumludur."); oncelik += 22;
+      }
     }
 
     // Amaç (+30), Alan (+20), İş birliği (+20)
@@ -2192,29 +2616,61 @@
 
     if (cevap.profil === "akademisyen") {
       if (cevap.akademikDerece) { ekle("Akademik Derece", "Derece", ETIKET_DERECE[cevap.akademikDerece] || cevap.akademikDerece); }
-      if (cevap.ardebTecrube === "evet") { ekle("ARDEB / COST Yürütücülük Tecrübesi", "ARDEB Tecrübesi", "Var"); }
-      if (cevap.yabanciDil !== "fark_etmez") { ekle("Yabancı Dil & Yayın Şartı", "Yabancı Dil", cevap.yabanciDil === "evet" ? "Hazır" : "Henüz hazır değil", cevap.yabanciDil === "evet" ? "Hazır" : "Yok"); }
+      if (cevap.ardebTecrube === "evet") { ekle("ARDEB / COST Yürütücülük Tecrübesi", "ARDEB", "Yürütücü"); }
+      else if (cevap.ardebTecrube === "arastirmaci") { ekle("ARDEB / COST Tecrübesi", "ARDEB", "Araştırmacı / Bursiyer"); }
+      if (cevap.yabanciDil !== "fark_etmez") {
+        const ydMetin = cevap.yabanciDil === "evet" ? "YDS 65+ Hazır" : (cevap.yabanciDil === "yds_60" ? "YDS 60–64" : "Henüz yok");
+        ekle("Yabancı Dil & Yayın Şartı", "Yabancı Dil", ydMetin);
+      }
+      if (ETIKET_YURTDISI[cevap.yurtdisiDurum]) { ekle("Yurt Dışı Hareketlilik", "Hareketlilik", ETIKET_YURTDISI[cevap.yurtdisiDurum]); }
     } else if (cevap.profil === "tip_uzmani") {
-      if (cevap.mecburiHizmet) { ekle("Mecburi Hizmet", "Mecburi Hizmet", cevap.mecburiHizmet === "tamamladi" ? "Tamamlandı" : "Devam ediyor", cevap.mecburiHizmet === "tamamladi" ? "Tamamladı" : "Devam ediyor"); }
-      if (cevap.tipArdeb === "evet") { ekle("ARDEB / Uluslararası Yürütücülük", "ARDEB Tecrübesi", "Var"); }
+      if (cevap.mecburiHizmet) {
+        const mh = cevap.mecburiHizmet === "tamamladi" ? "Tamamladı" : (cevap.mecburiHizmet === "akademik_hekim" ? "Üniversite Kadrosu" : "Devam ediyor");
+        ekle("Mecburi Hizmet / Kadro", "Kadro", mh);
+      }
+      if (cevap.tipKidem !== "fark_etmez") { ekle("Uzmanlık Kıdemi", "Kıdem", cevap.tipKidem === "ilk_7yil" ? "Son 7 Yıl" : "7+ Yıl"); }
+      if (ETIKET_KLINIK_ODAK[cevap.klinikOdak]) { ekle("Klinik Odak", "Odak", ETIKET_KLINIK_ODAK[cevap.klinikOdak]); }
+      if (cevap.tipArdeb === "evet") { ekle("ARDEB / Uluslararası Yürütücülük", "ARDEB", "Yürütücü"); }
+      else if (cevap.tipArdeb === "arastirmaci") { ekle("ARDEB Tecrübesi", "ARDEB", "Araştırmacı"); }
     } else if (cevap.profil === "arastirmaci") {
       if (cevap.arastirmaciDerece) { ekle("Eğitim Derecesi", "Derece", ETIKET_DERECE[cevap.arastirmaciDerece] || cevap.arastirmaciDerece); }
       if (cevap.arastirmaciKurum) { ekle("Araştırma Yapısı", "Kurum", ETIKET_ARASTIRMACI_KURUM[cevap.arastirmaciKurum] || cevap.arastirmaciKurum); }
+      if (cevap.arastirmaciArdeb !== "fark_etmez") { ekle("ARDEB Yürütücülük", "ARDEB", cevap.arastirmaciArdeb === "evet" ? "Var" : "Yok"); }
+      if (ETIKET_YURTDISI[cevap.arastirmaciYurtdisi]) { ekle("Yurt Dışı Hareketlilik", "Hareketlilik", ETIKET_YURTDISI[cevap.arastirmaciYurtdisi]); }
     } else if (cevap.profil === "ogrenci") {
       if (cevap.ogrenciDuzey) { ekle("Öğrenci Düzeyi", "Düzey", ETIKET_OGRENCI[cevap.ogrenciDuzey] || cevap.ogrenciDuzey); }
-      if (cevap.sanayiOrtak !== "fark_etmez") { ekle("Sanayi Ortağı", "Sanayi Ortağı", cevap.sanayiOrtak === "evet" ? "Var" : "Yalnızca akademik danışman", cevap.sanayiOrtak === "evet" ? "Var" : "Yok"); }
-      if (eposta) { ekle("Akademik Danışman", "", cevap.danismanHazir === "evet" ? "Hazır" : "Henüz belirlenmedi"); }
+      if (ETIKET_OGRENCI_DURUM[cevap.ogrenciDurum]) { ekle("Akademik / Çalışma Durumu", "Aşama", ETIKET_OGRENCI_DURUM[cevap.ogrenciDurum]); }
+      if (cevap.sanayiOrtak !== "fark_etmez") {
+        const so = cevap.sanayiOrtak === "evet" ? "Sanayi Ortağı Var" : (cevap.sanayiOrtak === "teknokent_girisim" ? "Teknokent / Girişim Ekibi" : "Yalnızca Akademik");
+        ekle("Sanayi / Girişim Ortaklığı", "Ortak", so);
+      }
+      if (eposta || cevap.danismanHazir !== "evet") {
+        const dh = cevap.danismanHazir === "evet" ? "Hazır" : (cevap.danismanHazir === "araniyor" ? "TTO Yönlendirmesi İstiyor" : "Danışmansız / Bağımsız");
+        ekle("Akademik Danışman", "Danışman", dh);
+      }
     } else if (cevap.profil === "girisimci") {
       if (cevap.sirketDurumu) { ekle("Şirket Durumu", "Şirket", ETIKET_SIRKET[cevap.sirketDurumu] || cevap.sirketDurumu); }
+      if (cevap.girisimciEgitim === "akademisyen_girisim") { ekle("Kurucu Profili", "Kurucu", "Akademisyen / Spin-off"); }
+      if (ETIKET_GIRISIM_OLGUNLUK[cevap.girisimOlgunluk]) { ekle("Olgunluk / Özel Statü", "Aşama", ETIKET_GIRISIM_OLGUNLUK[cevap.girisimOlgunluk]); }
+      if (cevap.girisimKulucka !== "fark_etmez") { ekle("Kuluçka / BİGG Desteği", "Kuluçka", cevap.girisimKulucka === "evet" ? "Var" : "TTO Desteği İstiyor"); }
     } else if (cevap.profil === "mezun_takim") {
       if (cevap.takimSekli) { ekle("Başvuru Şekli", "Başvuru", ETIKET_TAKIM[cevap.takimSekli] || cevap.takimSekli); }
-      if (eposta || cevap.takimSirketlesme === "evet") { ekle("Şirketleşme Hedefi", "Şirketleşme", cevap.takimSirketlesme === "evet" ? "Evet" : "Hayır", "Evet"); }
+      if (eposta || cevap.takimSirketlesme !== "hayir") {
+        const ts = cevap.takimSirketlesme === "yesil_girisim" ? "Temiz Teknoloji Girişimi" : (cevap.takimSirketlesme === "evet" ? "Evet" : "Hayır");
+        ekle("Şirketleşme Hedefi", "Şirketleşme", ts);
+      }
+      if (cevap.takimKapsam !== "fark_etmez") { ekle("Yarışma / Etkinlik Kapsamı", "Kapsam", cevap.takimKapsam === "ulusal" ? "Ulusal" : "Uluslararası"); }
     } else if (sanayiProfilMi(cevap.profil)) {
       if (cevap.isletmeOlcek) { ekle("İşletme Ölçeği", "Ölçek", ETIKET_OLCEK[cevap.isletmeOlcek] || cevap.isletmeOlcek); }
-      if (cevap.siparisOrtak === "evet") { ekle("Müşteri–Tedarikçi Sipariş Ortaklığı", "Sipariş Ortaklığı", "Var"); }
-      if (cevap.kosgebKayit !== "fark_etmez") { ekle("KOSGEB Aktif Kayıt", "KOSGEB", cevap.kosgebKayit === "evet" ? "Var" : "Yok", cevap.kosgebKayit === "evet" ? "Kayıtlı" : "Kayıtsız"); }
-    } else if (kurumsalProfilMi(cevap.profil) && cevap.kurumsalDerece) {
-      ekle("Yürütücü Eğitim Derecesi", "Yürütücü Derecesi", ETIKET_DERECE[cevap.kurumsalDerece] || cevap.kurumsalDerece);
+      if (ETIKET_FIRMA_ARGE[cevap.firmaArgeDurum]) { ekle("Ar-Ge Statüsü", "Ar-Ge", ETIKET_FIRMA_ARGE[cevap.firmaArgeDurum]); }
+      if (cevap.siparisOrtak === "evet") { ekle("İş Birliği Modeli", "Ortaklık", "Müşteri–Tedarikçi (1707)"); }
+      else if (cevap.siparisOrtak === "uni_ortak") { ekle("İş Birliği Modeli", "Ortaklık", "Üniversite Ortaklığı"); }
+      if (cevap.kosgebKayit !== "fark_etmez") { ekle("KOSGEB Aktif Kayıt", "KOSGEB", cevap.kosgebKayit === "evet" ? "Kayıtlı" : "Kayıtsız"); }
+      if (ETIKET_SANAYI_EKSEN[cevap.sanayiEksen]) { ekle("Dönüşüm Ekseni", "Eksen", ETIKET_SANAYI_EKSEN[cevap.sanayiEksen]); }
+    } else if (kurumsalProfilMi(cevap.profil)) {
+      if (cevap.kurumsalDerece) { ekle("Yürütücü Eğitim Derecesi", "Yürütücü", ETIKET_DERECE[cevap.kurumsalDerece] || cevap.kurumsalDerece); }
+      if (ETIKET_KURUMSAL_ROL[cevap.kurumsalRol]) { ekle("Kurumsal Rol", "Rol", ETIKET_KURUMSAL_ROL[cevap.kurumsalRol]); }
+      if (ETIKET_KURUMSAL_FAALIYET[cevap.kurumsalFaaliyet]) { ekle("Faaliyet Odağı", "Odağı", ETIKET_KURUMSAL_FAALIYET[cevap.kurumsalFaaliyet]); }
     }
     return satirlar;
   }
@@ -2378,6 +2834,7 @@
     if (sonucAraInput) { sonucAraInput.value = ""; }
     sadeceSurekliSecim.checked = false;
     if (sadeceHibe100Secim) { sadeceHibe100Secim.checked = false; }
+    if (sadeceUluslararasiSecim) { sadeceUluslararasiSecim.checked = false; }
   }
 
   function sonuclariCiz() {
@@ -2388,15 +2845,17 @@
     const aranan = trNormalize(sonucAraInput ? sonucAraInput.value.trim() : "");
     const sadeceSurekli = sadeceSurekliSecim.checked;
     const sadeceHibe100 = sadeceHibe100Secim ? sadeceHibe100Secim.checked : false;
+    const sadeceUluslararasi = sadeceUluslararasiSecim ? sadeceUluslararasiSecim.checked : false;
 
     if (filtreTemizleBtn) {
-      filtreTemizleBtn.hidden = !(seciliKat !== "tumu" || aranan || sadeceSurekli || sadeceHibe100 || siralama !== "uygunluk");
+      filtreTemizleBtn.hidden = !(seciliKat !== "tumu" || aranan || sadeceSurekli || sadeceHibe100 || sadeceUluslararasi || siralama !== "uygunluk");
     }
 
     const gorunenler = sonEslesenler.filter(function (item) {
       if (seciliKat !== "tumu" && item.cagri.kategori !== seciliKat) { return false; }
       if (sadeceSurekli && !item.cagri.surekliAcik) { return false; }
       if (sadeceHibe100 && item.cagri.destekTuru !== "hibe_100") { return false; }
+      if (sadeceUluslararasi && item.cagri.kategori !== "G" && !item.cagri.uluslararasiKonsorsiyum) { return false; }
       if (aranan && item.cagri._aramaHavuzu.indexOf(aranan) === -1) { return false; }
       return true;
     }).slice();
@@ -2693,7 +3152,7 @@
   }
   if (yazdirBtn) { yazdirBtn.addEventListener("click", function () { if (typeof window.print === "function") { window.print(); } }); }
 
-  [sonucKategoriSecim, sonucSiralaSecim, sadeceSurekliSecim, sadeceHibe100Secim].forEach(function (el) {
+  [sonucKategoriSecim, sonucSiralaSecim, sadeceSurekliSecim, sadeceHibe100Secim, sadeceUluslararasiSecim].forEach(function (el) {
     if (el) { el.addEventListener("change", sonuclariCiz); }
   });
   if (sonucAraInput) { sonucAraInput.addEventListener("input", gecikmeliCalistir(sonuclariCiz, 120)); }
